@@ -1,0 +1,9 @@
+dist/
+*.test
+.gocache/
+.gotmp*/
+.codex-out/
+windows-setup-prompt.txt
+*.app
+!packaging/**/*.app
+.DS_Store

@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build signed Mac bundles, Windows executables, probes and checksums
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: ./build.sh "$VERSION"
+      - name: Verify and publish release files
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shasum -a 256 -c checksums.txt
+          gh release create "$GITHUB_REF_NAME" --generate-notes \
+            crossdesk-macos-arm64.tar.gz crossdesk-macos-amd64.tar.gz \
+            crossdesk-windows-amd64.exe crossdesk-windows-arm64.exe \
+            crossdesk-probe-macos-arm64 crossdesk-probe-windows-amd64.exe checksums.txt

@@ -1,0 +1,40 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Cross-build Windows 386 and ARM64
+        if: runner.os == 'macOS'
+        env:
+          GOOS: windows
+          CGO_ENABLED: '0'
+        run: |
+          GOARCH=386 go build ./...
+          GOARCH=arm64 go build ./...
+      - name: Check macOS installer
+        if: runner.os == 'macOS'
+        run: bash -n install.sh
+      - name: Parse installer in Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: '[ScriptBlock]::Create((Get-Content -Raw install.ps1)) | Out-Null'
+      - name: Parse installer in PowerShell 7
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: '[ScriptBlock]::Create((Get-Content -Raw install.ps1)) | Out-Null'
