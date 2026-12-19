@@ -501,10 +501,17 @@ func (t *winGrabTrack) move(pt, cur winXY, curOK bool, park winXY, warps []winXY
 			cur = t.base
 		}
 	}
-	var buf [4]winXY
+	var buf [5]winXY
 	cands := append(buf[:0], cur)
 	if t.haveBase && t.base != cur {
 		cands = append(cands, t.base)
+	}
+	// Park is always a candidate: right after the grab, GetCursorPos can
+	// still return the crossing point while pt was already computed from
+	// park. Measured from the edge, that move becomes a half-screen jump
+	// that throws the cursor straight back across the seam.
+	if park != cur && (!t.haveBase || park != t.base) {
+		cands = append(cands, park)
 	}
 	for _, w := range warps {
 		if w != cur && len(cands) < len(buf) {

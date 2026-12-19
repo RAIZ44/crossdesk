@@ -104,6 +104,21 @@ func TestWinGrabTrackPreWarpRace(t *testing.T) {
 	}
 }
 
+// The first grabbed move was computed from park (the grab's warp had landed),
+// but GetCursorPos in the hook still returned the crossing point. Measured
+// from the edge, the warp itself became a half-screen jump back toward the
+// edge the user had just crossed, which threw the cursor straight back across
+// the seam ("stuck" bouncing at the edge, re-entering at frac 0.5).
+func TestWinGrabTrackFirstMoveLaggingCursorPos(t *testing.T) {
+	for i, warps := range [][]winXY{nil, {winTEdge}} {
+		tr := winGrabTrack{epoch: uint64(10 + i)}
+		dx, dy, ok, _, _ := winTGrabbedMove(t, &tr, winXY{957, 541}, winTEdge, warps)
+		if !ok || dx != -3 || dy != 1 {
+			t.Fatalf("warps=%v: first move after grab d=(%v,%v) ok=%v, want (-3,1)", warps, dx, dy, ok)
+		}
+	}
+}
+
 func TestWinGrabTrackCursorPosFailure(t *testing.T) {
 	var tr winGrabTrack
 	base, repin, _ := tr.move(winXY{962, 541}, winXY{}, false, winTPark, nil)

@@ -295,7 +295,11 @@ func TestTwoCoresDragEscape(t *testing.T) {
 			}
 			p.source.plat.key(hidEscape, true)
 			p.assertFree(t)
-			p.target.waitLog("drag cancelled: Escape")
+			// The source forwards Escape and also cancels the transfer. The
+			// two travel separately (input message vs. transfer stream), so
+			// the target may see either first; both must cancel its drag.
+			p.source.waitLog("drag cancelled: Escape")
+			p.target.waitLog("drag cancelled")
 			if !strings.Contains(p.target.plat.callLog(), "CancelDrag") {
 				t.Fatal("Escape did not cancel OS drag")
 			}
@@ -611,4 +615,45 @@ func TestTwoCoresDragTransferErrors(t *testing.T) {
 			p.assertFree(t)
 		})
 	}
+}
+
+// The target side of Escape on its own: a forwarded Escape during a
+// cross-machine drag cancels the OS drag and hands input back. (In
+// TestTwoCoresDragEscape the transfer cancellation can win the race.)
+func TestForwardedEscapeCancelsTargetDrag(t *testing.T) {
+	h := winReady(t, winConfig())
+	h.peer.Send(proto.Message{Type: proto.TEnter, Frac: 0.5})
+	h.waitState(StateControlled)
+	h.peer.Send(proto.Message{Type: proto.TDragStart, XferID: 7})
+	h.settle()
+	h.peer.Send(proto.Message{Type: proto.TKey, HID: hidEscape, Down: true})
+	h.waitLog("drag cancelled: Escape")
+	h.waitState(StateLocal)
+	if !strings.Contains(h.plat.callLog(), "CancelDrag") {
+		t.Fatal("forwarded Escape did not cancel the OS drag")
+	}
+	if len(h.plat.injected()) != 0 {
+		t.Fatalf("Escape was injected: %v", h.plat.injected())
+	}
+}
+
+// The source side of Escape on its own: Escape during a file drag is
+// forwarded to the peer before the source abandons the drag, so the target
+// cancels on the key even when the transfer cancellation is slower.
+func TestSourceForwardsEscapeDuringDrag(t *testing.T) {
+	h := macReady(t)
+	h.plat.mu.Lock()
+	h.plat.dragScript = []dragReply{{paths: []string{testFile(t, "esc.txt", []byte("data"))}, ok: true}}
+	h.plat.mu.Unlock()
+	h.plat.button(platform.BtnLeft, true)
+	h.plat.move(1511, 491, 5, 0)
+	h.waitState(StateControlling)
+	h.expect(proto.TEnter)
+	h.expect(proto.TDragStart)
+	h.plat.key(hidEscape, true)
+	if m := h.expect(proto.TKey); m.HID != hidEscape || !m.Down {
+		t.Fatalf("first message after Escape = %+v, want Escape down", m)
+	}
+	h.waitLog("drag cancelled: Escape")
+	h.waitState(StateLocal)
 }
