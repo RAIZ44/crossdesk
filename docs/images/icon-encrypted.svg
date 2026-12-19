@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>Encrypted</title>
+  <defs>
+    <linearGradient id="enc-tile" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#243049"/>
+    </linearGradient>
+    <linearGradient id="enc-brand" x1="18" y1="12" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <radialGradient id="enc-glow" cx="32" cy="32" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="0.5" y="0.5" width="63" height="63" rx="16" fill="url(#enc-tile)" stroke="#334155"/>
+  <circle cx="32" cy="32" r="24" fill="url(#enc-glow)"/>
+
+  <!-- shield -->
+  <path d="M32 12.5 L47 18 V30.5 C47 40 40.8 47 32 51.5 C23.2 47 17 40 17 30.5 V18 Z"
+        fill="#22D3EE" fill-opacity="0.08" stroke="url(#enc-brand)" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- padlock -->
+  <path d="M27.5 30 V26.5 A4.5 4.5 0 0 1 36.5 26.5 V30"
+        stroke="url(#enc-brand)" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="24.5" y="29.5" width="15" height="12" rx="3" fill="url(#enc-brand)"/>
+  <circle cx="32" cy="34.5" r="1.8" fill="#1E293B"/>
+  <path d="M32 35 V38" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,16 @@
+<p align="center">
+  <img src="docs/images/hero.svg" width="100%" alt="Crossdesk: a pointer glides from a Mac screen across the shared edge onto a Windows PC screen, with one keyboard and mouse driving both">
+</p>
+
+<p align="center">
+  <a href="https://github.com/RAIZ44/crossdesk/releases/latest"><img src="https://img.shields.io/github/v/release/RAIZ44/crossdesk?label=release&color=22D3EE" alt="Latest release"></a>
+  <a href="https://github.com/RAIZ44/crossdesk/actions/workflows/ci.yml"><img src="https://github.com/RAIZ44/crossdesk/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows-60A5FA" alt="Platforms: macOS and Windows">
+  <img src="https://img.shields.io/badge/Go-standard%20library%20only-00ADD8?logo=go&logoColor=white" alt="Go, standard library only">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/RAIZ44/crossdesk?color=A78BFA" alt="MIT license"></a>
+  <a href="https://buymeacoffee.com/officialrae"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+</p>
+
 # Crossdesk
 
 Use one keyboard and mouse with your Mac and Windows PC on the same local
@@ -5,14 +18,52 @@ network. Push the pointer through the edge of one screen and it appears on
 the other. Your typing follows the pointer. You can drive both computers
 from either desk.
 
-- **Encrypted connection.** Keystrokes, mouse movements and shared content travel encrypted.
-- **Automatic discovery.** The computers find each other on your network.
-- **Cmd and Ctrl swap.** Cmd+C copies on Windows from a Mac keyboard. Ctrl+C copies on the Mac from a PC keyboard.
-- **Shared clipboard.** Copy text, formatted text, images, files or folders, switch screens and paste.
-- **Drag and drop.** Drag files from Finder or Explorer across the screen edge and drop them on the other computer.
-- **You can't get locked out.** A dropped connection releases local input. Press **Ctrl+Alt+Shift+Esc** to take back control immediately.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/images/icon-encrypted.svg" width="56" height="56" alt=""><br>
+      <b>Encrypted connection</b><br>
+      Keystrokes, mouse movements and shared content travel encrypted.
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/images/icon-discovery.svg" width="56" height="56" alt=""><br>
+      <b>Automatic discovery</b><br>
+      The computers find each other on your network.
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/images/icon-swap.svg" width="56" height="56" alt=""><br>
+      <b>Cmd and Ctrl swap</b><br>
+      Cmd+C copies on Windows from a Mac keyboard. Ctrl+C copies on the Mac from a PC keyboard.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/images/icon-clipboard.svg" width="56" height="56" alt=""><br>
+      <b>Shared clipboard</b><br>
+      Copy text, formatted text, images, files or folders, switch screens and paste.
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/images/icon-drag.svg" width="56" height="56" alt=""><br>
+      <b>Drag and drop</b><br>
+      Drag files from Finder or Explorer across the screen edge and drop them on the other computer.
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/images/icon-unlock.svg" width="56" height="56" alt=""><br>
+      <b>You can't get locked out</b><br>
+      A dropped connection releases local input. Press <b>Ctrl+Alt+Shift+Esc</b> to take back control immediately.
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/drag-drop.svg" width="100%" alt="A file is dragged from a Finder window on the Mac across the screen edge and dropped into an Explorer window on the PC">
+</p>
 
 ## Install (2 minutes)
+
+<p align="center">
+  <img src="docs/images/pairing.svg" width="100%" alt="Three steps: run one command on each computer, create a pairing key on the first and type it on the second, then choose where the other screen sits">
+</p>
 
 Connect both computers to the same trusted network. Start on either computer.
 Run **one command on each** in your normal user account. The commands download
@@ -37,6 +88,10 @@ irm https://raw.githubusercontent.com/RAIZ44/crossdesk/main/install.ps1 | iex
 3. On each computer, choose where the **other screen** sits. If the PC
    is on the right, choose **right** on the Mac and **left** on the PC.
    Choose **5** on one computer to learn its side from the other.
+
+<p align="center">
+  <img src="docs/images/layout.svg" width="100%" alt="With the PC to the right of the Mac, choose right on the Mac and left on the PC">
+</p>
 
 Allow the permissions below. Crossdesk runs in the background and starts at
 sign-in. Once both computers are ready, try moving the pointer across the edge.
@@ -172,6 +227,10 @@ tag as the first argument to embed a version. Local builds default to `dev`.
 
 ## How it works
 
+<p align="center">
+  <img src="docs/images/how-it-works.svg" width="100%" alt="Input is captured on one computer, sent through an encrypted connection and replayed on the other">
+</p>
+
 - **Capture.** Crossdesk reads input with a CGEventTap on macOS and the
   WH_MOUSE_LL and WH_KEYBOARD_LL hooks on Windows. It maps keys to shared
   USB HID codes.
@@ -195,6 +254,13 @@ See [the architecture guide](docs/ARCHITECTURE.md) for details.
 - **Large transfers.** Copying starts when you cross the edge. Until it finishes, paste uses the previous clipboard. A drop waits for the file to arrive. Press Escape to cancel. Crossdesk skips items over `--max-transfer` and logs why.
 - **Received files.** Pasting or dropping copies files out of a temporary cache in `~/Library/Caches/Crossdesk` or `%LocalAppData%\Crossdesk`. Crossdesk cleans up old transfers after a day.
 - **Versions.** Run the same Crossdesk version on both computers.
+
+## Support Crossdesk
+
+Crossdesk is free and open source. If it saves you from reaching for a
+second keyboard, you can buy me a coffee.
+
+<a href="https://buymeacoffee.com/officialrae"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
 
 ## License
 

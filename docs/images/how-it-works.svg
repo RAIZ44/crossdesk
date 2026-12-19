@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="hiw-title hiw-desc">
+  <title id="hiw-title">How Crossdesk works</title>
+  <desc id="hiw-desc">Input is captured on the computer you are using (CGEventTap on Mac, WH_MOUSE_LL and WH_KEYBOARD_LL hooks on Windows) and turned into shared USB HID codes, sent through an encrypted TCP 24800 tunnel (X25519 + AES-256-GCM) with UDP 24801 used for discovery, and replayed on the other computer with CGEvent on Mac or SendInput on Windows.</desc>
+
+  <style>
+    .f { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; }
+    .h { font-size: 20px; font-weight: 600; fill: #E5E7EB; }
+    .sub { font-size: 14px; fill: #94A3B8; }
+    .name { font-size: 14px; font-weight: 600; }
+    .desc { font-size: 13.5px; fill: #94A3B8; }
+    .code { font-size: 13px; fill: #E5E7EB; }
+    .small { font-size: 14px; fill: #94A3B8; }
+  </style>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#131C31"/>
+    </linearGradient>
+    <!-- brand gradient spanning the whole diagram: step 1 reads cyan, step 3 violet -->
+    <linearGradient id="brandWide" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="1128" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="brandTunnel" gradientUnits="userSpaceOnUse" x1="404" y1="0" x2="796" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="brandDiag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="tunnelFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E172A"/>
+      <stop offset="0.5" stop-color="#101B33"/>
+      <stop offset="1" stop-color="#0C1426"/>
+    </linearGradient>
+    <filter id="blurBig" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="blurSoft" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="blurTiny" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+
+    <!-- packet glyphs, drawn around (0,0), about 16px -->
+    <g id="ic-key" fill="none" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-8" y="-5.5" width="16" height="11" rx="2"/>
+      <path d="M-4.8 -2.2h0.01M-1.6 -2.2h0.01M1.6 -2.2h0.01M4.8 -2.2h0.01" stroke-width="1.9"/>
+      <path d="M-3.6 2.2h7.2"/>
+    </g>
+    <g id="ic-mouse">
+      <path d="M-4 -7.5 L-4 5.5 L-0.9 2.6 L1.5 7.6 L3.6 6.7 L1.3 1.8 L5.4 1.8 Z" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="0.8" stroke-linejoin="round"/>
+    </g>
+    <g id="ic-clip" fill="none" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-5.5" y="-5.5" width="11" height="13.5" rx="2"/>
+      <rect x="-3" y="-7.5" width="6" height="3.6" rx="1" fill="#E5E7EB"/>
+      <path d="M-2.8 -0.6h5.6M-2.8 2.8h4"/>
+    </g>
+    <g id="ic-file" fill="none" stroke="#E5E7EB" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-5 -7.5h6l4.5 4.5v10.5h-10.5z"/>
+      <path d="M1 -7.5v4.5h4.5"/>
+    </g>
+
+    <!-- packet chip (40 x 28), origin at its top-left -->
+    <g id="chip">
+      <rect x="0" y="0" width="40" height="28" rx="8" fill="#22D3EE" opacity="0.18" filter="url(#blurTiny)"/>
+      <rect x="0.75" y="0.75" width="38.5" height="26.5" rx="7.5" fill="#16213A" stroke="url(#brandDiag)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Mac-style mini screen (56 x 40) -->
+    <g id="mini-mac">
+      <rect x="0.75" y="0.75" width="54.5" height="38.5" rx="7" fill="#243049" stroke="#60A5FA" stroke-width="1.5"/>
+      <path d="M1.5 9.5h53" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="7.5" cy="5.2" r="1.8" fill="#FF5F57"/>
+      <circle cx="12.7" cy="5.2" r="1.8" fill="#FEBC2E"/>
+      <circle cx="17.9" cy="5.2" r="1.8" fill="#28C840"/>
+      <rect x="8" y="15" width="22" height="2.6" rx="1.3" fill="#94A3B8" opacity="0.45"/>
+      <rect x="8" y="20.5" width="15" height="2.6" rx="1.3" fill="#94A3B8" opacity="0.3"/>
+      <rect x="16" y="31" width="24" height="5" rx="2.5" fill="#60A5FA" opacity="0.5"/>
+    </g>
+
+    <!-- Windows-style mini screen (56 x 40) -->
+    <g id="mini-win">
+      <rect x="0.75" y="0.75" width="54.5" height="38.5" rx="7" fill="#243049" stroke="#34D399" stroke-width="1.5"/>
+      <path d="M1.5 9.5h53" stroke="#34D399" stroke-opacity="0.35" stroke-width="1"/>
+      <g stroke="#E5E7EB" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.85">
+        <path d="M35 5.5h3.4"/>
+        <rect x="41.2" y="3.8" width="3.4" height="3.4" rx="0.5"/>
+        <path d="M47.6 3.8l3.4 3.4M51 3.8l-3.4 3.4"/>
+      </g>
+      <rect x="8" y="15" width="22" height="2.6" rx="1.3" fill="#94A3B8" opacity="0.45"/>
+      <rect x="8" y="20.5" width="15" height="2.6" rx="1.3" fill="#94A3B8" opacity="0.3"/>
+      <path d="M1.5 31h53" stroke="#34D399" stroke-opacity="0.35" stroke-width="1"/>
+      <g fill="#34D399">
+        <rect x="19" y="33.4" width="3.4" height="3.4" rx="0.9"/>
+        <rect x="24.2" y="33.4" width="3.4" height="3.4" rx="0.9" opacity="0.7"/>
+        <rect x="29.4" y="33.4" width="3.4" height="3.4" rx="0.9" opacity="0.7"/>
+        <rect x="34.6" y="33.4" width="3.4" height="3.4" rx="0.9" opacity="0.7"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- background -->
+  <rect x="0.5" y="0.5" width="1199" height="559" rx="24" fill="url(#bg)" stroke="#1F2A44" stroke-width="1"/>
+  <ellipse cx="600" cy="332" rx="250" ry="64" fill="url(#brandTunnel)" opacity="0.16" filter="url(#blurBig)"/>
+
+  <!-- header -->
+  <g class="f">
+    <text x="48" y="74" font-size="26" font-weight="700" fill="#E5E7EB">How Crossdesk works</text>
+    <text x="48" y="104" font-size="15" fill="#94A3B8">Input is captured where you are, sent encrypted over your network, and replayed on the other computer.</text>
+  </g>
+
+  <!-- ============ STEP 1: CAPTURE ============ -->
+  <g class="f">
+    <rect x="48.5" y="140.5" width="339" height="363" rx="12" fill="#1E293B" fill-opacity="0.62" stroke="#334155" stroke-width="1"/>
+    <text x="72" y="176" class="eyebrow" fill="url(#brandWide)">STEP 1</text>
+    <text x="72" y="202" class="h">Capture</text>
+    <text x="72" y="224" class="sub">on the computer you're using</text>
+    <path d="M72 244.5h292" stroke="#334155" stroke-width="1"/>
+
+    <use href="#mini-mac" x="72" y="262"/>
+    <text x="144" y="277" class="name" fill="#60A5FA">Mac</text>
+    <text x="364" y="277" class="desc" text-anchor="end">event tap</text>
+    <rect x="144.5" y="286.5" width="102" height="22" rx="6" fill="#0F172A" stroke="#334155"/>
+    <text x="195.5" y="302" class="m code" text-anchor="middle">CGEventTap</text>
+
+    <use href="#mini-win" x="72" y="334"/>
+    <text x="144" y="349" class="name" fill="#34D399">Windows PC</text>
+    <text x="364" y="349" class="desc" text-anchor="end">low-level hooks</text>
+    <rect x="144.5" y="358.5" width="110" height="22" rx="6" fill="#0F172A" stroke="#334155"/>
+    <text x="199.5" y="374" class="m code" text-anchor="middle">WH_MOUSE_LL</text>
+    <rect x="144.5" y="386.5" width="134" height="22" rx="6" fill="#0F172A" stroke="#334155"/>
+    <text x="211.5" y="402" class="m code" text-anchor="middle">WH_KEYBOARD_LL</text>
+
+    <rect x="72.5" y="424.5" width="291" height="63" rx="10" fill="#243049" fill-opacity="0.55" stroke="#334155"/>
+    <text x="88" y="446" class="small">Keys become shared USB HID codes</text>
+    <rect x="88.5" y="456.5" width="24" height="22" rx="5" fill="#1E293B" stroke="#475569"/>
+    <text x="100.5" y="472" class="m" font-size="12" font-weight="600" fill="#E5E7EB" text-anchor="middle">A</text>
+    <path d="M122 467.5h18m-4.5 -4l4.5 4l-4.5 4" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="148.5" y="456.5" width="52" height="22" rx="6" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.55"/>
+    <text x="174.5" y="472" class="m" font-size="12" fill="#67E8F9" text-anchor="middle">0x04</text>
+  </g>
+
+  <!-- ============ STEP 3: REPLAY ============ -->
+  <g class="f">
+    <rect x="812.5" y="140.5" width="339" height="363" rx="12" fill="#1E293B" fill-opacity="0.62" stroke="#334155" stroke-width="1"/>
+    <text x="836" y="176" class="eyebrow" fill="url(#brandWide)">STEP 3</text>
+    <text x="836" y="202" class="h">Replay</text>
+    <text x="836" y="224" class="sub">on the other computer</text>
+    <path d="M836 244.5h292" stroke="#334155" stroke-width="1"/>
+
+    <use href="#mini-mac" x="836" y="262"/>
+    <text x="908" y="277" class="name" fill="#60A5FA">Mac</text>
+    <text x="1128" y="277" class="desc" text-anchor="end">posted events</text>
+    <rect x="908.5" y="286.5" width="80" height="22" rx="6" fill="#0F172A" stroke="#334155"/>
+    <text x="948.5" y="302" class="m code" text-anchor="middle">CGEvent</text>
+
+    <use href="#mini-win" x="836" y="334"/>
+    <text x="908" y="349" class="name" fill="#34D399">Windows PC</text>
+    <text x="1128" y="349" class="desc" text-anchor="end">injected input</text>
+    <rect x="908.5" y="358.5" width="94" height="22" rx="6" fill="#0F172A" stroke="#334155"/>
+    <text x="955.5" y="374" class="m code" text-anchor="middle">SendInput</text>
+
+    <rect x="836.5" y="424.5" width="291" height="63" rx="10" fill="#243049" fill-opacity="0.55" stroke="#334155"/>
+    <text x="852" y="446" class="small">HID codes map back to native keys</text>
+    <rect x="852.5" y="456.5" width="52" height="22" rx="6" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.6"/>
+    <text x="878.5" y="472" class="m" font-size="12" fill="#C4B5FD" text-anchor="middle">0x04</text>
+    <path d="M914 467.5h18m-4.5 -4l4.5 4l-4.5 4" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="940.5" y="456.5" width="24" height="22" rx="5" fill="#1E293B" stroke="#475569"/>
+    <text x="952.5" y="472" class="m" font-size="12" font-weight="600" fill="#E5E7EB" text-anchor="middle">A</text>
+  </g>
+
+  <!-- ============ STEP 2: TRANSPORT ============ -->
+  <g class="f" text-anchor="middle">
+    <text x="600" y="176" class="eyebrow" fill="url(#brandWide)">STEP 2</text>
+    <text x="600" y="202" class="h">Transport</text>
+    <text x="600" y="224" class="sub">encrypted, over your local network</text>
+    <text x="600" y="262" class="m" font-size="13" font-weight="600" fill="#E5E7EB">TCP 24800 · X25519 + AES-256-GCM</text>
+  </g>
+
+  <!-- connectors from the cards into the tunnel -->
+  <path d="M388 332h16" stroke="#22D3EE" stroke-width="2"/>
+  <path d="M796 332h16" stroke="#A78BFA" stroke-width="2"/>
+  <circle cx="388" cy="332" r="5" fill="#22D3EE" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="812" cy="332" r="5" fill="#A78BFA" stroke="#0F172A" stroke-width="2"/>
+
+  <!-- tunnel -->
+  <rect x="404" y="296" width="392" height="72" rx="36" fill="none" stroke="url(#brandTunnel)" stroke-width="6" opacity="0.3" filter="url(#blurSoft)"/>
+  <rect x="404" y="296" width="392" height="72" rx="36" fill="url(#tunnelFill)" stroke="url(#brandTunnel)" stroke-width="2"/>
+  <rect x="412" y="304" width="376" height="56" rx="28" fill="none" stroke="#E5E7EB" stroke-opacity="0.05" stroke-width="1"/>
+  <path d="M446 332h308" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.01 12">
+    <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- packets: static positions are the t=0 frame; each loops 6 s, staggered -->
+  <g transform="translate(42 0)">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="336 0" dur="6s" begin="-0.75s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="6s" begin="-0.75s" repeatCount="indefinite"/>
+    <use href="#chip" x="412" y="318"/>
+    <use href="#ic-key" x="432" y="332"/>
+  </g>
+  <g transform="translate(126 0)">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="336 0" dur="6s" begin="-2.25s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="6s" begin="-2.25s" repeatCount="indefinite"/>
+    <use href="#chip" x="412" y="318"/>
+    <use href="#ic-mouse" x="432" y="332"/>
+  </g>
+  <g transform="translate(210 0)">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="336 0" dur="6s" begin="-3.75s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="6s" begin="-3.75s" repeatCount="indefinite"/>
+    <use href="#chip" x="412" y="318"/>
+    <use href="#ic-clip" x="432" y="332"/>
+  </g>
+  <g transform="translate(294 0)">
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="336 0" dur="6s" begin="-5.25s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="6s" begin="-5.25s" repeatCount="indefinite"/>
+    <use href="#chip" x="412" y="318"/>
+    <use href="#ic-file" x="432" y="332"/>
+  </g>
+
+  <!-- lock badge on the tunnel -->
+  <circle cx="600" cy="296" r="19" fill="#A78BFA" opacity="0.22" filter="url(#blurTiny)"/>
+  <circle cx="600" cy="296" r="15" fill="#131C31" stroke="url(#brandDiag)" stroke-width="2"/>
+  <g transform="translate(600 296) scale(0.88) translate(-600 -296)">
+    <path d="M595 293.5v-3.5a5 5 0 0 1 10 0v3.5" fill="none" stroke="#E5E7EB" stroke-width="2" stroke-linecap="round"/>
+    <rect x="591.5" y="292.5" width="17" height="12.5" rx="3" fill="#E5E7EB"/>
+    <circle cx="600" cy="297.8" r="1.7" fill="#131C31"/>
+    <path d="M600 298.5v2.6" stroke="#131C31" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- legend of packet types -->
+  <g class="f" text-anchor="middle">
+    <g transform="translate(474 397)">
+      <rect x="-16" y="-11" width="32" height="22" rx="6" fill="#16213A" stroke="#334155"/>
+      <use href="#ic-key" transform="scale(0.85)"/>
+      <text y="31" class="small">keys</text>
+    </g>
+    <g transform="translate(558 397)">
+      <rect x="-16" y="-11" width="32" height="22" rx="6" fill="#16213A" stroke="#334155"/>
+      <use href="#ic-mouse" transform="scale(0.85)"/>
+      <text y="31" class="small">mouse</text>
+    </g>
+    <g transform="translate(642 397)">
+      <rect x="-16" y="-11" width="32" height="22" rx="6" fill="#16213A" stroke="#334155"/>
+      <use href="#ic-clip" transform="scale(0.85)"/>
+      <text y="31" class="small">clipboard</text>
+    </g>
+    <g transform="translate(726 397)">
+      <rect x="-16" y="-11" width="32" height="22" rx="6" fill="#16213A" stroke="#334155"/>
+      <use href="#ic-file" transform="scale(0.85)"/>
+      <text y="31" class="small">files</text>
+    </g>
+  </g>
+
+  <!-- UDP discovery -->
+  <g fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round">
+    <path d="M432 462h74M694 462h74" stroke-opacity="0.55" stroke-dasharray="4 6"/>
+    <g transform="translate(414 462)">
+      <circle r="2.6" fill="#94A3B8" stroke="none"/>
+      <path d="M5.5 -5a7 7 0 0 1 0 10M-5.5 -5a7 7 0 0 0 0 10">
+        <animate attributeName="stroke-opacity" values="1;0.3;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M9.5 -8.5a12 12 0 0 1 0 17M-9.5 -8.5a12 12 0 0 0 0 17">
+        <animate attributeName="stroke-opacity" values="0.5;0.12;0.5" dur="3.2s" begin="-0.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g transform="translate(786 462)">
+      <circle r="2.6" fill="#94A3B8" stroke="none"/>
+      <path d="M5.5 -5a7 7 0 0 1 0 10M-5.5 -5a7 7 0 0 0 0 10">
+        <animate attributeName="stroke-opacity" values="0.3;1;0.3" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M9.5 -8.5a12 12 0 0 1 0 17M-9.5 -8.5a12 12 0 0 0 0 17">
+        <animate attributeName="stroke-opacity" values="0.12;0.5;0.12" dur="3.2s" begin="-0.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+  <text x="600" y="466.5" class="m" font-size="13" fill="#94A3B8" text-anchor="middle">UDP 24801 · discovery</text>
+
+  <text x="600" y="500" class="f small" text-anchor="middle">Works both ways: either desk can drive both computers.</text>
+</svg>

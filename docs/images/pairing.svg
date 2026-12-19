@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Set up Crossdesk in three steps</title>
+  <desc id="desc">1. Run one command on each computer. 2. Create a pairing key on the first computer and type it on the second. 3. Choose the side the other screen sits on: right on the Mac, left on the Windows PC.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#131C31"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2440"/>
+      <stop offset="1" stop-color="#151E35"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="brandH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <!-- Shared-edge highlights (user space: vertical lines have a zero-width bounding box) -->
+    <linearGradient id="edgeMac" gradientUnits="userSpaceOnUse" x1="0" y1="108" x2="0" y2="164">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#22D3EE"/>
+      <stop offset="0.8" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgePC" gradientUnits="userSpaceOnUse" x1="0" y1="108" x2="0" y2="164">
+      <stop offset="0" stop-color="#B79CFF" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#B79CFF"/>
+      <stop offset="0.8" stop-color="#B79CFF"/>
+      <stop offset="1" stop-color="#B79CFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="edgeGlow" filterUnits="userSpaceOnUse" x="940" y="88" width="108" height="96">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <!-- Inner shapes of the mini screens: chrome bars are clipped to the rounded corners -->
+    <clipPath id="clipMac2"><rect x="453" y="101" width="114" height="70" rx="9"/></clipPath>
+    <clipPath id="clipPC2"><rect x="633" y="101" width="114" height="70" rx="9"/></clipPath>
+    <clipPath id="clipMac3"><rect x="847" y="101" width="126" height="70" rx="9"/></clipPath>
+    <clipPath id="clipPC3"><rect x="1015" y="101" width="126" height="70" rx="9"/></clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0.5" y="0.5" width="1199" height="439" rx="24" fill="url(#bg)" stroke="#1F2A44"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+
+  <!-- ============ Connectors between cards (54px gaps) ============ -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="403" cy="228" r="12" fill="#0F1729" stroke="#334155" stroke-width="1.5"/>
+    <path d="M401 224 L405 228 L401 232" stroke="url(#brandH)" stroke-width="2.25"/>
+    <circle cx="797" cy="228" r="12" fill="#0F1729" stroke="#334155" stroke-width="1.5"/>
+    <path d="M795 224 L799 228 L795 232" stroke="url(#brandH)" stroke-width="2.25"/>
+  </g>
+
+  <!-- ============ STEP 1: run one command ============ -->
+  <g>
+    <rect x="36" y="56" width="340" height="344" rx="12" fill="url(#card)" stroke="#263354" stroke-width="2"/>
+
+    <!-- Mac terminal -->
+    <g>
+      <rect x="58" y="100" width="248" height="80" rx="12" fill="#0E1527" stroke="#60A5FA" stroke-opacity="0.75" stroke-width="2"/>
+      <path d="M59 123 H305" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="76" cy="111.5" r="4.5" fill="#FF5F57"/>
+      <circle cx="90" cy="111.5" r="4.5" fill="#FEBC2E"/>
+      <circle cx="104" cy="111.5" r="4.5" fill="#28C840"/>
+      <text x="182" y="116" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="600">Mac</text>
+      <text x="76" y="157" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16"><tspan fill="#60A5FA" font-weight="700">$</tspan> curl … | bash</text>
+    </g>
+
+    <!-- Windows terminal -->
+    <g>
+      <rect x="106" y="204" width="248" height="80" rx="12" fill="#0E1527" stroke="#34D399" stroke-opacity="0.75" stroke-width="2"/>
+      <path d="M107 227 H353" stroke="#334155" stroke-width="1.5"/>
+      <g stroke="#94A3B8" stroke-width="1.5" fill="none" stroke-linecap="round">
+        <path d="M299 215.5 H307"/>
+        <rect x="316" y="211.5" width="8" height="8" rx="1"/>
+        <path d="M333 211.5 L341 219.5 M341 211.5 L333 219.5"/>
+      </g>
+      <text x="122" y="220" fill="#94A3B8" font-size="13" font-weight="600">Windows PC</text>
+      <text x="124" y="261" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16"><tspan fill="#34D399" font-weight="700">&gt;</tspan> irm … | iex</text>
+    </g>
+
+    <text text-anchor="middle" fill="#E5E7EB" font-size="21" font-weight="600">
+      <tspan x="206" y="336">Run one command</tspan>
+      <tspan x="206" y="364">on each computer</tspan>
+    </text>
+
+    <!-- badge -->
+    <circle cx="206" cy="56" r="25" fill="#0B1220"/>
+    <circle cx="206" cy="56" r="21" fill="url(#brand)"/>
+    <text x="206" y="63" text-anchor="middle" fill="#0B1220" font-size="20" font-weight="700">1</text>
+  </g>
+
+  <!-- ============ STEP 2: pairing key ============ -->
+  <g>
+    <rect x="430" y="56" width="340" height="344" rx="12" fill="url(#card)" stroke="#263354" stroke-width="2"/>
+
+    <!-- Mac mini screen: creates the key -->
+    <g>
+      <rect x="452" y="100" width="116" height="72" rx="10" fill="#0E1527"/>
+      <g clip-path="url(#clipMac2)">
+        <rect x="452" y="100" width="116" height="10" fill="#243049"/>
+        <path d="M452 110.5 H568" stroke="#334155" stroke-width="1"/>
+        <circle cx="462" cy="105.5" r="2" fill="#FF5F57"/>
+        <circle cx="469" cy="105.5" r="2" fill="#FEBC2E"/>
+        <circle cx="476" cy="105.5" r="2" fill="#28C840"/>
+      </g>
+      <rect x="490" y="160" width="40" height="7" rx="3.5" fill="#243049"/>
+      <!-- key glyph -->
+      <g fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="499" cy="135" r="8"/>
+        <path d="M507 135 H528 M522 135 V142 M528 135 V140"/>
+      </g>
+      <rect x="452" y="100" width="116" height="72" rx="10" fill="none" stroke="#60A5FA" stroke-width="2"/>
+    </g>
+
+    <!-- travel path -->
+    <path d="M575 136 C 588 119, 612 119, 625 136" fill="none" stroke="url(#brandH)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+    <path d="M618.5 132.5 L626 137 L625.5 128.5" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Windows mini screen: types the key -->
+    <g>
+      <rect x="632" y="100" width="116" height="72" rx="10" fill="#0E1527"/>
+      <g clip-path="url(#clipPC2)">
+        <rect x="632" y="161" width="116" height="12" fill="#243049"/>
+        <path d="M632 161 H748" stroke="#334155" stroke-width="1"/>
+        <rect x="675.5" y="163.5" width="5" height="5" rx="1.2" fill="#34D399"/>
+        <rect x="683.5" y="163.5" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+        <rect x="691.5" y="163.5" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+        <rect x="699.5" y="163.5" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+      </g>
+      <!-- input with dots + check: typed it on the other -->
+      <rect x="646" y="119" width="88" height="24" rx="6" fill="#131C31" stroke="#334155" stroke-width="1.5"/>
+      <g fill="#E5E7EB">
+        <circle cx="657" cy="131" r="2.2"/>
+        <circle cx="665" cy="131" r="2.2"/>
+        <circle cx="673" cy="131" r="2.2"/>
+        <circle cx="681" cy="131" r="2.2"/>
+        <circle cx="689" cy="131" r="2.2"/>
+      </g>
+      <circle cx="721" cy="131" r="7" fill="#34D399"/>
+      <path d="M717.5 131 L720 133.5 L724.5 128.5" fill="none" stroke="#0B1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="632" y="100" width="116" height="72" rx="10" fill="none" stroke="#34D399" stroke-width="2"/>
+    </g>
+
+    <text x="510" y="196" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="500">Mac</text>
+    <text x="690" y="196" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="500">Windows PC</text>
+
+    <!-- key field -->
+    <g>
+      <rect x="452" y="212" width="296" height="72" rx="12" fill="url(#brand)" opacity="0.35" filter="url(#softGlow)"/>
+      <rect x="452" y="212" width="296" height="72" rx="12" fill="#0E1527" stroke="url(#brandH)" stroke-width="2"/>
+      <text x="470" y="231.5" fill="#94A3B8" font-size="12.5" font-weight="600" letter-spacing="1.2">PAIRING KEY</text>
+      <text fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500">
+        <tspan x="470" y="253">AB12-CD34-EF56-GH78</tspan>
+        <tspan x="470" y="273">-JK90-LM12-NP34</tspan>
+      </text>
+      <!-- copy glyph -->
+      <g fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round">
+        <rect x="716" y="239" width="11" height="13" rx="2.5"/>
+        <path d="M721 256 H731.5 Q733 256 733 254.5 V244.5" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <text text-anchor="middle" fill="#E5E7EB" font-size="21" font-weight="600">
+      <tspan x="600" y="336">Create a key on one,</tspan>
+      <tspan x="600" y="364">type it on the other</tspan>
+    </text>
+
+    <circle cx="600" cy="56" r="25" fill="#0B1220"/>
+    <circle cx="600" cy="56" r="21" fill="url(#brand)"/>
+    <text x="600" y="63" text-anchor="middle" fill="#0B1220" font-size="20" font-weight="700">2</text>
+  </g>
+
+  <!-- ============ STEP 3: choose the side ============ -->
+  <g>
+    <rect x="824" y="56" width="340" height="344" rx="12" fill="url(#card)" stroke="#263354" stroke-width="2"/>
+
+    <!-- Mac screen -->
+    <g>
+      <rect x="846" y="100" width="128" height="72" rx="10" fill="#0E1527"/>
+      <g clip-path="url(#clipMac3)">
+        <rect x="846" y="100" width="128" height="10" fill="#243049"/>
+        <path d="M846 110.5 H974" stroke="#334155" stroke-width="1"/>
+        <circle cx="856" cy="105.5" r="2" fill="#FF5F57"/>
+        <circle cx="863" cy="105.5" r="2" fill="#FEBC2E"/>
+        <circle cx="870" cy="105.5" r="2" fill="#28C840"/>
+      </g>
+      <rect x="888" y="160" width="44" height="7" rx="3.5" fill="#243049"/>
+      <!-- pointer heading for the right edge -->
+      <path d="M944 122 L944 142 L949 137.5 L952.5 145 L956 143.5 L952.5 136 L959 136 Z" fill="#E5E7EB" stroke="#0B1220" stroke-width="1" stroke-linejoin="round"/>
+      <rect x="846" y="100" width="128" height="72" rx="10" fill="none" stroke="#60A5FA" stroke-width="2"/>
+    </g>
+
+    <!-- PC screen -->
+    <g>
+      <rect x="1014" y="100" width="128" height="72" rx="10" fill="#0E1527"/>
+      <g clip-path="url(#clipPC3)">
+        <rect x="1014" y="161" width="128" height="12" fill="#243049"/>
+        <path d="M1014 161 H1142" stroke="#334155" stroke-width="1"/>
+        <rect x="1063.5" y="163.5" width="5" height="5" rx="1.2" fill="#34D399"/>
+        <rect x="1071.5" y="163.5" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+        <rect x="1079.5" y="163.5" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+        <rect x="1087.5" y="163.5" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+      </g>
+      <rect x="1014" y="100" width="128" height="72" rx="10" fill="none" stroke="#34D399" stroke-width="2"/>
+    </g>
+
+    <!-- shared edges: glow, then crisp line -->
+    <g stroke-linecap="round">
+      <path d="M974 112 V160" stroke="url(#edgeMac)" stroke-width="8" opacity="0.9" filter="url(#edgeGlow)"/>
+      <path d="M1014 112 V160" stroke="url(#edgePC)" stroke-width="8" opacity="0.9" filter="url(#edgeGlow)"/>
+      <path d="M974 112 V160" stroke="url(#edgeMac)" stroke-width="3.5"/>
+      <path d="M1014 112 V160" stroke="url(#edgePC)" stroke-width="3.5"/>
+    </g>
+
+    <!-- both-way arrow between screens -->
+    <path d="M986 136 H1002 M990.5 131.5 L986 136 L990.5 140.5 M997.5 131.5 L1002 136 L997.5 140.5" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="910" y="196" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="500">Mac</text>
+    <text x="1078" y="196" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="500">Windows PC</text>
+
+    <!-- Mac choice: right (arrow + word segments, same height as the key field) -->
+    <g font-size="15" text-anchor="middle">
+      <rect x="846" y="212" width="128" height="72" rx="12" fill="#0E1527" stroke="#334155" stroke-width="1.5"/>
+      <rect x="909" y="216" width="61" height="64" rx="9" fill="#60A5FA"/>
+      <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M886 237 H870 M875 232 L870 237 L875 242" stroke="#94A3B8"/>
+        <path d="M932 237 H948 M943 232 L948 237 L943 242" stroke="#0B1220"/>
+      </g>
+      <text x="878.5" y="267" fill="#94A3B8" font-weight="500">left</text>
+      <text x="939.5" y="267" fill="#0B1220" font-weight="700">right</text>
+    </g>
+
+    <!-- PC choice: left -->
+    <g font-size="15" text-anchor="middle">
+      <rect x="1014" y="212" width="128" height="72" rx="12" fill="#0E1527" stroke="#334155" stroke-width="1.5"/>
+      <rect x="1018" y="216" width="61" height="64" rx="9" fill="#34D399"/>
+      <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1056.5 237 H1040.5 M1045.5 232 L1040.5 237 L1045.5 242" stroke="#0B1220"/>
+        <path d="M1101.5 237 H1117.5 M1112.5 232 L1117.5 237 L1112.5 242" stroke="#94A3B8"/>
+      </g>
+      <text x="1048.5" y="267" fill="#0B1220" font-weight="700">left</text>
+      <text x="1109.5" y="267" fill="#94A3B8" font-weight="500">right</text>
+    </g>
+
+    <text text-anchor="middle" fill="#E5E7EB" font-size="21" font-weight="600">
+      <tspan x="994" y="336">Choose where the</tspan>
+      <tspan x="994" y="364">other screen sits</tspan>
+    </text>
+
+    <circle cx="994" cy="56" r="25" fill="#0B1220"/>
+    <circle cx="994" cy="56" r="21" fill="url(#brand)"/>
+    <text x="994" y="63" text-anchor="middle" fill="#0B1220" font-size="20" font-weight="700">3</text>
+  </g>
+
+  </g>
+</svg>

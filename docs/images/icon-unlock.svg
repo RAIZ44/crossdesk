@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>Take control back</title>
+  <defs>
+    <linearGradient id="unl-tile" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#243049"/>
+    </linearGradient>
+    <radialGradient id="unl-glow" cx="32" cy="33" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="0.5" y="0.5" width="63" height="63" rx="16" fill="url(#unl-tile)" stroke="#334155"/>
+  <circle cx="32" cy="33" r="22" fill="url(#unl-glow)"/>
+
+  <g transform="translate(2 -1)">
+    <!-- open padlock -->
+    <path d="M17 31 V23.5 A6 6 0 0 1 29 23.5 V25.5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="12.5" y="31" width="21" height="17.5" rx="4.5" fill="#F59E0B" fill-opacity="0.16"
+          stroke="#F59E0B" stroke-width="2.5"/>
+    <circle cx="23" cy="38.3" r="2" fill="#F59E0B"/>
+    <path d="M23 39 V42.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- return arrow -->
+    <path d="M40 45.5 A11 11 0 0 0 40 24.5 H35" stroke="#E5E7EB" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M38.5 20.5 L34.5 24.5 L38.5 28.5" stroke="#E5E7EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

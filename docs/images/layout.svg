@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Crossdesk screen layout</title>
+  <desc id="desc">The Mac screen is on the left and the Windows PC screen is on the right. They share an edge. On the Mac choose "right"; on the PC choose "left". Top and bottom positions work too.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#131C31"/>
+    </linearGradient>
+    <linearGradient id="display" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101A2E"/>
+      <stop offset="1" stop-color="#16213A"/>
+    </linearGradient>
+    <!-- brand gradient spanning the crossing, Mac edge (cyan) to PC edge (violet) -->
+    <linearGradient id="brandX" gradientUnits="userSpaceOnUse" x1="540" y1="0" x2="660" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="edgeMac" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="300">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#22D3EE"/>
+      <stop offset="0.82" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgePC" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="300">
+      <stop offset="0" stop-color="#C1ABFF" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#C1ABFF"/>
+      <stop offset="0.82" stop-color="#C1ABFF"/>
+      <stop offset="1" stop-color="#C1ABFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="brandText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <!-- user-space region: the glow is applied to zero-width/zero-height lines,
+         whose bounding-box-relative filter region would be empty -->
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="520">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="macDisplay">
+      <rect x="190" y="116" width="340" height="180" rx="6"/>
+    </clipPath>
+    <clipPath id="pcDisplay">
+      <rect x="670" y="116" width="340" height="180" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="0.5" y="0.5" width="1199" height="519" rx="24" fill="url(#bg)" stroke="#1F2A44"/>
+
+  <!-- Soft ambient glow behind the shared edge -->
+  <ellipse cx="600" cy="206" rx="70" ry="90" fill="url(#brandX)" opacity="0.14" filter="url(#softGlow)"/>
+
+  <!-- Caption -->
+  <text x="600" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#E5E7EB">The PC sits to the right of the Mac</text>
+
+  <!-- ============ Mac ============ -->
+  <g id="mac">
+    <!-- label -->
+    <circle cx="186" cy="87" r="5" fill="#60A5FA"/>
+    <text x="198" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#E5E7EB">Mac</text>
+
+    <!-- stand -->
+    <path d="M342 306 L378 306 L384 330 L336 330 Z" fill="#1E293B" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="312" y="328" width="96" height="8" rx="4" fill="#243049" stroke="#334155" stroke-width="2"/>
+
+    <!-- frame -->
+    <rect x="180" y="106" width="360" height="200" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <rect x="190" y="116" width="340" height="180" rx="6" fill="url(#display)"/>
+
+    <g clip-path="url(#macDisplay)">
+      <!-- menu bar -->
+      <rect x="190" y="116" width="340" height="14" fill="#243049"/>
+      <circle cx="202" cy="123" r="3" fill="#94A3B8"/>
+      <rect x="212" y="121" width="22" height="4" rx="2" fill="#94A3B8" opacity="0.8"/>
+      <rect x="240" y="121" width="18" height="4" rx="2" fill="#94A3B8" opacity="0.5"/>
+      <rect x="264" y="121" width="18" height="4" rx="2" fill="#94A3B8" opacity="0.5"/>
+      <rect x="490" y="121" width="30" height="4" rx="2" fill="#94A3B8" opacity="0.5"/>
+
+      <!-- window -->
+      <rect x="218" y="146" width="232" height="110" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+      <line x1="218" y1="168" x2="450" y2="168" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="232" cy="157" r="4" fill="#FF5F57"/>
+      <circle cx="245" cy="157" r="4" fill="#FEBC2E"/>
+      <circle cx="258" cy="157" r="4" fill="#28C840"/>
+      <rect x="234" y="182" width="120" height="6" rx="3" fill="#60A5FA" opacity="0.75"/>
+      <rect x="234" y="198" width="190" height="5" rx="2.5" fill="#334155"/>
+      <rect x="234" y="211" width="160" height="5" rx="2.5" fill="#334155"/>
+      <rect x="234" y="224" width="176" height="5" rx="2.5" fill="#334155"/>
+      <rect x="234" y="237" width="96" height="5" rx="2.5" fill="#334155"/>
+
+      <!-- dock -->
+      <rect x="290" y="270" width="140" height="20" rx="7" fill="#243049" stroke="#334155" stroke-width="1"/>
+      <rect x="300" y="274" width="12" height="12" rx="3" fill="#60A5FA" opacity="0.85"/>
+      <rect x="318" y="274" width="12" height="12" rx="3" fill="#334155"/>
+      <rect x="336" y="274" width="12" height="12" rx="3" fill="#475569"/>
+      <rect x="354" y="274" width="12" height="12" rx="3" fill="#334155"/>
+      <rect x="372" y="274" width="12" height="12" rx="3" fill="#475569"/>
+      <rect x="390" y="274" width="12" height="12" rx="3" fill="#334155"/>
+      <rect x="408" y="274" width="12" height="12" rx="3" fill="#475569"/>
+
+      <!-- pointer heading for the right edge, with a short motion trail -->
+      <g stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round">
+        <line x1="458" y1="197" x2="463" y2="197" opacity="0.15"/>
+        <line x1="469" y1="197" x2="476" y2="197" opacity="0.35"/>
+        <line x1="482" y1="197" x2="491" y2="197" opacity="0.6"/>
+      </g>
+      <path d="M498 184 L498 206 L503.5 201 L507.5 210 L511 208.5 L507 199.5 L514 199.5 Z" fill="#E5E7EB" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- ============ Windows PC ============ -->
+  <g id="pc">
+    <!-- label -->
+    <circle cx="666" cy="87" r="5" fill="#34D399"/>
+    <text x="678" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#E5E7EB">Windows PC</text>
+
+    <!-- stand -->
+    <path d="M822 306 L858 306 L864 330 L816 330 Z" fill="#1E293B" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="792" y="328" width="96" height="8" rx="4" fill="#243049" stroke="#334155" stroke-width="2"/>
+
+    <!-- frame -->
+    <rect x="660" y="106" width="360" height="200" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <rect x="670" y="116" width="340" height="180" rx="6" fill="url(#display)"/>
+
+    <g clip-path="url(#pcDisplay)">
+      <!-- window -->
+      <rect x="742" y="140" width="240" height="114" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+      <line x1="742" y1="162" x2="982" y2="162" stroke="#334155" stroke-width="1.5"/>
+      <!-- minimise / maximise / close -->
+      <line x1="928" y1="151" x2="936" y2="151" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="945" y="147" width="8" height="8" rx="1" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M962 147 L970 155 M970 147 L962 155" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="756" y="176" width="110" height="6" rx="3" fill="#34D399" opacity="0.75"/>
+      <rect x="756" y="192" width="196" height="5" rx="2.5" fill="#334155"/>
+      <rect x="756" y="205" width="170" height="5" rx="2.5" fill="#334155"/>
+      <rect x="756" y="218" width="184" height="5" rx="2.5" fill="#334155"/>
+      <rect x="756" y="231" width="104" height="5" rx="2.5" fill="#334155"/>
+
+      <!-- taskbar -->
+      <rect x="670" y="276" width="340" height="20" fill="#243049"/>
+      <line x1="670" y1="276" x2="1010" y2="276" stroke="#334155" stroke-width="1"/>
+      <rect x="789" y="280" width="12" height="12" rx="3" fill="#34D399" opacity="0.85"/>
+      <rect x="807" y="280" width="12" height="12" rx="3" fill="#334155"/>
+      <rect x="825" y="280" width="12" height="12" rx="3" fill="#475569"/>
+      <rect x="843" y="280" width="12" height="12" rx="3" fill="#334155"/>
+      <rect x="861" y="280" width="12" height="12" rx="3" fill="#475569"/>
+      <rect x="879" y="280" width="12" height="12" rx="3" fill="#334155"/>
+      <rect x="980" y="284" width="20" height="4" rx="2" fill="#94A3B8" opacity="0.5"/>
+
+      <!-- ghosted pointer: where it reappears on the PC -->
+      <path d="M678 184 L678 206 L683.5 201 L687.5 210 L691 208.5 L687 199.5 L694 199.5 Z" fill="#E5E7EB" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- ============ Shared edge ============ -->
+  <g id="shared-edge">
+    <!-- glowing edge highlights -->
+    <line x1="540" y1="118" x2="540" y2="294" stroke="url(#edgeMac)" stroke-width="8" stroke-linecap="round" opacity="0.6" filter="url(#glow)"/>
+    <line x1="660" y1="118" x2="660" y2="294" stroke="url(#edgePC)" stroke-width="8" stroke-linecap="round" opacity="0.75" filter="url(#glow)"/>
+    <line x1="540" y1="118" x2="540" y2="294" stroke="url(#edgeMac)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="660" y1="118" x2="660" y2="294" stroke="url(#edgePC)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- double-headed arrow -->
+    <g opacity="0.55" filter="url(#glow)">
+      <line x1="560" y1="206" x2="640" y2="206" stroke="url(#brandX)" stroke-width="4"/>
+    </g>
+    <line x1="562" y1="206" x2="638" y2="206" stroke="url(#brandX)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M568 197 L555 206 L568 215" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M632 197 L645 206 L632 215" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="600" y="178" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="url(#brandText)">SHARED</text>
+    <text x="600" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="url(#brandText)">EDGE</text>
+  </g>
+
+  <!-- ============ Choice chips ============ -->
+  <!-- Each chip is centred under its monitor (x 360 / 840). Label sits ~24px
+       from the pill's left end; the keycap is a nested pill inset 8px. -->
+  <!-- Mac chip (pill width 276) -->
+  <g id="mac-chip" transform="translate(360 0)">
+    <rect x="-138" y="358" width="276" height="50" rx="25" fill="#1E293B" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="30" y="389" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#94A3B8">On the Mac choose</text>
+    <!-- keycap -->
+    <rect x="44" y="370" width="86" height="30" rx="15" fill="#0B1220"/>
+    <rect x="44" y="367" width="86" height="30" rx="15" fill="#243049" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="87" y="388" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#E5E7EB">right</text>
+  </g>
+
+  <!-- PC chip (pill width 266) -->
+  <g id="pc-chip" transform="translate(840 0)">
+    <rect x="-133" y="358" width="266" height="50" rx="25" fill="#1E293B" stroke="#34D399" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="25" y="389" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#94A3B8">On the PC choose</text>
+    <!-- keycap -->
+    <rect x="39" y="370" width="86" height="30" rx="15" fill="#0B1220"/>
+    <rect x="39" y="367" width="86" height="30" rx="15" fill="#243049" stroke="#34D399" stroke-width="1.5"/>
+    <text x="82" y="388" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#E5E7EB">left</text>
+  </g>
+
+  <!-- ============ Footnote: top / bottom ============ -->
+  <!-- Text is centred at x=628; the glyph (34 wide + 22 gap) sits to its left,
+       so the whole group is centred on x=600. -->
+  <g id="footnote">
+    <!-- mini layout glyph: ghost screen above, solid screen, ghost screen below -->
+    <rect x="482" y="434" width="34" height="16" rx="4" fill="none" stroke="#94A3B8" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="482" y="454" width="34" height="16" rx="4" fill="#243049" stroke="#60A5FA" stroke-width="1.5"/>
+    <rect x="482" y="474" width="34" height="16" rx="4" fill="none" stroke="#94A3B8" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="628" y="468" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#94A3B8">top and bottom work too</text>
+  </g>
+</svg>

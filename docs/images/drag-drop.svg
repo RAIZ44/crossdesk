@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">Crossdesk drag and drop between a Mac and a Windows PC</title>
+  <desc id="desc">The pointer picks up Report.pdf in a Finder window on the Mac, drags it across the shared screen edge and drops it into an Explorer window on the Windows PC, where it is copied.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#131C31"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="brandV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="edgeFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.8" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edgeMask">
+      <rect x="560" y="88" width="80" height="320" fill="url(#edgeFade)"/>
+    </mask>
+    <linearGradient id="macWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16274A"/>
+      <stop offset="1" stop-color="#151E36"/>
+    </linearGradient>
+    <linearGradient id="pcWall" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11302F"/>
+      <stop offset="1" stop-color="#141F33"/>
+    </linearGradient>
+    <clipPath id="macClip">
+      <rect x="48" y="88" width="540" height="320" rx="14"/>
+    </clipPath>
+    <clipPath id="pcClip">
+      <rect x="612" y="88" width="540" height="320" rx="14"/>
+    </clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+      <feOffset dy="6"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- document page, 34 x 42 -->
+    <g id="page">
+      <path d="M4 0H23L34 11V38A4 4 0 0 1 30 42H4A4 4 0 0 1 0 38V4A4 4 0 0 1 4 0Z" fill="#E2E8F0"/>
+      <path d="M23 0L34 11H27A4 4 0 0 1 23 7Z" fill="#94A3B8"/>
+      <rect x="6" y="15" width="18" height="2.5" rx="1.25" fill="#94A3B8"/>
+      <rect x="6" y="20.5" width="22" height="2.5" rx="1.25" fill="#CBD5E1"/>
+    </g>
+    <!-- Report.pdf: page with brand band -->
+    <g id="report">
+      <use href="#page"/>
+      <rect x="0" y="28" width="34" height="10" fill="url(#brand)"/>
+      <path d="M0 34H34V38A4 4 0 0 1 30 42H4A4 4 0 0 1 0 38Z" fill="url(#brand)"/>
+    </g>
+    <g id="macFolder">
+      <path d="M0 5A4 4 0 0 1 4 1H14L18 5H36A4 4 0 0 1 40 9V29A4 4 0 0 1 36 33H4A4 4 0 0 1 0 29Z" fill="#3B82F6"/>
+      <path d="M0 11A4 4 0 0 1 4 7H36A4 4 0 0 1 40 11V29A4 4 0 0 1 36 33H4A4 4 0 0 1 0 29Z" fill="#60A5FA"/>
+    </g>
+    <g id="pcFolder">
+      <path d="M0 5A4 4 0 0 1 4 1H14L18 5H36A4 4 0 0 1 40 9V29A4 4 0 0 1 36 33H4A4 4 0 0 1 0 29Z" fill="#059669"/>
+      <path d="M0 11A4 4 0 0 1 4 7H36A4 4 0 0 1 40 11V29A4 4 0 0 1 36 33H4A4 4 0 0 1 0 29Z" fill="#34D399"/>
+    </g>
+    <!-- arrow pointer, tip at 0,0 -->
+    <g id="cursor">
+      <path d="M0 0V23L5.6 17.6L9.4 26.2L13.4 24.5L9.7 16H17.2Z" fill="#0B1220" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <!-- backdrop -->
+  <rect x="0.5" y="0.5" width="1199" height="479" rx="24" fill="url(#bg)" stroke="#1F2A44"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+
+    <!-- ============ caption chips ============ -->
+    <g>
+      <rect x="48" y="24" width="254" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
+      <circle cx="68" cy="42" r="11" fill="url(#brand)" opacity="0.18"/>
+      <g transform="translate(62 35)" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 0H7L10 3V12H2Z"/>
+        <path d="M6 9L12 9M10 7L12 9L10 11" stroke="#A78BFA"/>
+      </g>
+      <text x="88" y="47" font-size="14" font-weight="600" fill="#E5E7EB">Drag files across the edge</text>
+    </g>
+    <g>
+      <rect x="926" y="24" width="226" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
+      <circle cx="946" cy="42" r="11" fill="url(#brand)" opacity="0.18"/>
+      <g transform="translate(940 34)" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="2" width="10" height="13" rx="2"/>
+        <rect x="3.5" y="0" width="5" height="3.5" rx="1" fill="#1E293B" stroke="#A78BFA"/>
+      </g>
+      <text x="966" y="47" font-size="14" font-weight="600" fill="#E5E7EB">Copy here, paste there</text>
+    </g>
+
+    <!-- ============ Mac screen ============ -->
+    <g clip-path="url(#macClip)">
+      <rect x="48" y="88" width="540" height="320" fill="url(#macWall)"/>
+      <circle cx="140" cy="380" r="120" fill="#60A5FA" opacity="0.12" filter="url(#soft)"/>
+      <!-- menu bar -->
+      <rect x="48" y="88" width="540" height="24" fill="#0B1220" opacity="0.55"/>
+      <circle cx="66" cy="100" r="4" fill="#94A3B8"/>
+      <text x="80" y="104.5" font-size="11.5" font-weight="700" fill="#E5E7EB">Finder</text>
+      <text x="130" y="104.5" font-size="11.5" fill="#94A3B8" word-spacing="8">File Edit View Go</text>
+      <text x="572" y="104.5" font-size="11.5" fill="#94A3B8" text-anchor="end">10:42</text>
+      <!-- dock -->
+      <rect x="208" y="368" width="220" height="32" rx="10" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <g>
+        <rect x="218" y="374" width="20" height="20" rx="5" fill="#60A5FA"/>
+        <rect x="248" y="374" width="20" height="20" rx="5" fill="#475569"/>
+        <rect x="278" y="374" width="20" height="20" rx="5" fill="#334155"/>
+        <rect x="308" y="374" width="20" height="20" rx="5" fill="url(#brand)"/>
+        <rect x="338" y="374" width="20" height="20" rx="5" fill="#475569"/>
+        <rect x="368" y="374" width="20" height="20" rx="5" fill="#334155"/>
+        <rect x="398" y="374" width="20" height="20" rx="5" fill="#475569"/>
+        <circle cx="228" cy="398" r="1.3" fill="#E5E7EB"/>
+        <circle cx="318" cy="398" r="1.3" fill="#E5E7EB"/>
+      </g>
+
+      <!-- Finder window -->
+      <g filter="url(#shadow)">
+        <rect x="84" y="118" width="468" height="240" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+      </g>
+      <path d="M84 156V346A12 12 0 0 0 96 358H194V156Z" fill="#243049"/>
+      <line x1="84" y1="156" x2="552" y2="156" stroke="#334155" stroke-width="1.5"/>
+      <line x1="194" y1="156" x2="194" y2="357" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="104" cy="137" r="6" fill="#FF5F57"/>
+      <circle cx="123" cy="137" r="6" fill="#FEBC2E"/>
+      <circle cx="142" cy="137" r="6" fill="#28C840"/>
+      <path d="M214 132L209 137L214 142M226 132L231 137L226 142" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="246" y="141.5" font-size="13" font-weight="600" fill="#E5E7EB">Documents</text>
+      <!-- sidebar (rows share baselines with the Explorer navigation pane) -->
+      <text x="100" y="177" font-size="10.5" font-weight="600" fill="#64748B">Favorites</text>
+      <g font-size="12" fill="#CBD5E1">
+        <rect x="100" y="189" width="11" height="9" rx="2" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+        <text x="118" y="198">Recents</text>
+        <rect x="100" y="214" width="11" height="9" rx="2" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+        <text x="118" y="223">Desktop</text>
+        <rect x="91" y="232" width="96" height="24" rx="6" fill="#60A5FA" fill-opacity="0.18"/>
+        <rect x="100" y="239" width="11" height="9" rx="2" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+        <text x="118" y="248" fill="#E5E7EB">Documents</text>
+        <rect x="100" y="264" width="11" height="9" rx="2" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+        <text x="118" y="273">Downloads</text>
+        <rect x="100" y="289" width="11" height="9" rx="2" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+        <text x="118" y="298">Pictures</text>
+      </g>
+      <!-- file grid (same rows as the Explorer grid: pages y=188/268, folders y=194/274, labels 248/328) -->
+      <g font-size="12" fill="#CBD5E1" text-anchor="middle">
+        <use href="#macFolder" x="219" y="194"/>
+        <text x="239" y="248">Assets</text>
+        <use href="#page" x="311" y="188"/>
+        <rect x="311" y="216" width="34" height="10" fill="#60A5FA" opacity="0.85"/>
+        <text x="328" y="248">Photo.jpg</text>
+        <!-- selected: Report.pdf -->
+        <rect x="392" y="181" width="52" height="54" rx="8" fill="#60A5FA" fill-opacity="0.16"/>
+        <use href="#report" x="401" y="188"/>
+        <rect x="373" y="237" width="90" height="17" rx="5" fill="#2563EB"/>
+        <text x="418" y="249.5" fill="#FFFFFF">Report.pdf</text>
+        <use href="#page" x="490" y="188"/>
+        <text x="507" y="248">Notes.md</text>
+        <use href="#page" x="222" y="268"/>
+        <rect x="222" y="296" width="34" height="10" fill="#34D399" opacity="0.7"/>
+        <text x="239" y="328">Budget.csv</text>
+        <use href="#macFolder" x="308" y="274"/>
+        <text x="328" y="328">Invoices</text>
+      </g>
+    </g>
+    <rect x="48" y="88" width="540" height="320" rx="14" fill="none" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2"/>
+
+    <!-- ============ Windows PC screen ============ -->
+    <g clip-path="url(#pcClip)">
+      <rect x="612" y="88" width="540" height="320" fill="url(#pcWall)"/>
+      <circle cx="1080" cy="150" r="120" fill="#34D399" opacity="0.10" filter="url(#soft)"/>
+      <!-- taskbar -->
+      <rect x="612" y="374" width="540" height="34" fill="#0B1220" opacity="0.6"/>
+      <line x1="612" y1="374" x2="1152" y2="374" stroke="#334155"/>
+      <g>
+        <rect x="802" y="381" width="20" height="20" rx="5" fill="#34D399"/>
+        <rect x="830" y="381" width="20" height="20" rx="5" fill="#475569"/>
+        <rect x="858" y="381" width="20" height="20" rx="5" fill="#334155"/>
+        <rect x="886" y="381" width="20" height="20" rx="5" fill="url(#brand)"/>
+        <rect x="914" y="381" width="20" height="20" rx="5" fill="#475569"/>
+        <rect x="942" y="381" width="20" height="20" rx="5" fill="#334155"/>
+        <rect x="864" y="404" width="8" height="2" rx="1" fill="#34D399"/>
+      </g>
+      <text x="1134" y="395" font-size="11.5" fill="#94A3B8" text-anchor="end">10:42</text>
+
+      <!-- Explorer window -->
+      <g filter="url(#shadow)">
+        <rect x="644" y="118" width="476" height="240" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+      </g>
+      <use href="#pcFolder" transform="translate(660 125) scale(0.42)"/>
+      <text x="684" y="136.5" font-size="12.5" font-weight="600" fill="#E5E7EB">Documents</text>
+      <g stroke="#94A3B8" stroke-width="1.5" fill="none" stroke-linecap="round">
+        <line x1="1030" y1="132" x2="1040" y2="132"/>
+        <rect x="1062" y="127" width="10" height="10" rx="1.5"/>
+        <path d="M1094 127L1104 137M1104 127L1094 137"/>
+      </g>
+      <!-- address bar -->
+      <line x1="644" y1="146" x2="1120" y2="146" stroke="#334155" stroke-width="1.5"/>
+      <path d="M666 160H656M660 156L656 160L660 164M680 160H690M686 156L690 160L686 164" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="704" y="151" width="160" height="18" rx="5" fill="#0F172A" stroke="#334155"/>
+      <text x="714" y="164" font-size="11" fill="#94A3B8">This PC  ›  Documents</text>
+      <line x1="644" y1="174" x2="1120" y2="174" stroke="#334155" stroke-width="1.5"/>
+      <!-- navigation pane -->
+      <path d="M644 174V348A10 10 0 0 0 654 358H748V174Z" fill="#243049"/>
+      <line x1="748" y1="174" x2="748" y2="357" stroke="#334155" stroke-width="1.5"/>
+      <g font-size="12" fill="#CBD5E1">
+        <text x="666" y="198">Home</text>
+        <text x="666" y="223">Desktop</text>
+        <rect x="652" y="232" width="88" height="24" rx="5" fill="#34D399" fill-opacity="0.16"/>
+        <rect x="652" y="238" width="3" height="12" rx="1.5" fill="#34D399"/>
+        <text x="666" y="248" fill="#E5E7EB">Documents</text>
+        <text x="666" y="273">Downloads</text>
+        <text x="666" y="298">Pictures</text>
+      </g>
+      <!-- file grid -->
+      <g font-size="12" fill="#CBD5E1" text-anchor="middle">
+        <use href="#pcFolder" x="775" y="194"/>
+        <text x="795" y="248">Projects</text>
+        <use href="#page" x="871" y="188"/>
+        <rect x="871" y="216" width="34" height="10" fill="#34D399" opacity="0.7"/>
+        <text x="888" y="248">Taxes.csv</text>
+        <use href="#page" x="964" y="188"/>
+        <text x="981" y="248">Notes.txt</text>
+        <use href="#pcFolder" x="1058" y="194"/>
+        <text x="1078" y="248">Music</text>
+        <use href="#pcFolder" x="775" y="274"/>
+        <text x="795" y="328">Photos</text>
+        <use href="#page" x="871" y="268"/>
+        <text x="888" y="328">todo.txt</text>
+      </g>
+
+      <!-- drop target highlight (only while hovering) -->
+      <rect x="930" y="258" width="102" height="80" rx="10" fill="#34D399" fill-opacity="0.08" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 4" opacity="0">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                 keyTimes="0;0.42;0.47;0.56;0.60;1" values="0;0;1;1;0;0"/>
+      </rect>
+
+      <!-- dropped Report.pdf -->
+      <g opacity="0">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                 keyTimes="0;0.56;0.59;0.87;0.93;1" values="0;0;1;1;0;0"/>
+        <rect x="955" y="261" width="52" height="54" rx="8" fill="#34D399" fill-opacity="0.16"/>
+        <use href="#report" x="964" y="268"/>
+        <rect x="936" y="317" width="90" height="17" rx="5" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-opacity="0.5"/>
+        <text x="981" y="329.5" font-size="12" fill="#E5E7EB" text-anchor="middle">Report.pdf</text>
+        <!-- progress ring -->
+        <g>
+          <circle cx="1000" cy="300" r="11" fill="#0B1220" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="1000" cy="300" r="11" fill="none" stroke="url(#brand)" stroke-width="2.5" stroke-linecap="round"
+                  stroke-dasharray="69.12" stroke-dashoffset="69.12" transform="rotate(-90 1000 300)">
+            <animate attributeName="stroke-dashoffset" dur="7s" repeatCount="indefinite"
+                     keyTimes="0;0.59;0.75;1" values="69.12;69.12;0;0"
+                     calcMode="spline" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1"/>
+          </circle>
+        </g>
+        <!-- check -->
+        <g opacity="0">
+          <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                   keyTimes="0;0.75;0.78;1" values="0;0;1;1"/>
+          <circle cx="1000" cy="300" r="12.5" fill="#34D399"/>
+          <path d="M994.5 300.2L998.4 304L1005.5 296.5" fill="none" stroke="#0B1220" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+    <rect x="612" y="88" width="540" height="320" rx="14" fill="none" stroke="#34D399" stroke-opacity="0.45" stroke-width="2"/>
+
+    <!-- ============ shared edge ============ -->
+    <g mask="url(#edgeMask)">
+      <!-- pulse peaks at 0.30 (2.1 s), when the pointer crosses x=600 -->
+      <rect x="596" y="96" width="8" height="304" rx="4" fill="url(#brandV)" filter="url(#glow)" opacity="0.45">
+        <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                 keyTimes="0;0.24;0.30;0.42;1" values="0.45;0.45;1;0.45;0.45"/>
+        <animate attributeName="width" dur="7s" repeatCount="indefinite"
+                 keyTimes="0;0.24;0.30;0.42;1" values="8;8;14;8;8"/>
+        <animate attributeName="x" dur="7s" repeatCount="indefinite"
+                 keyTimes="0;0.24;0.30;0.42;1" values="596;596;593;596;596"/>
+      </rect>
+      <rect x="598.5" y="96" width="3" height="304" rx="1.5" fill="url(#brandV)"/>
+    </g>
+    <circle cx="600" cy="248" r="16" fill="#0B1220" stroke="url(#brand)" stroke-width="2"/>
+    <path d="M593 248H607M603 244L607 248L603 252" fill="none" stroke="#E5E7EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- ============ labels ============ -->
+    <g font-size="15" font-weight="600" fill="#E5E7EB">
+      <circle cx="298" cy="441" r="4" fill="#60A5FA"/>
+      <text x="310" y="446">Mac</text>
+      <circle cx="836" cy="441" r="4" fill="#34D399"/>
+      <text x="848" y="446">Windows PC</text>
+    </g>
+
+    <!-- ============ pointer + dragged file ============ -->
+    <g transform="translate(424 214)">
+      <g>
+        <animateMotion dur="7s" repeatCount="indefinite"
+                       path="M0 0C56 -64 136 -90 236 -92C436 -94 611 -84 611 -4C611 76 581 80 563 80"
+                       keyPoints="0;0;1;1;0;0" keyTimes="0;0.19;0.56;0.94;0.941;1"
+                       calcMode="spline"
+                       keySplines="0 0 1 1;0.45 0 0.25 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+        <!-- ghost of the file being dragged -->
+        <g opacity="0" filter="url(#shadow)">
+          <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                   keyTimes="0;0.14;0.18;0.55;0.58;1" values="0;0;0.92;0.92;0;0"/>
+          <use href="#report" x="-23" y="-26"/>
+        </g>
+        <!-- copy badge, appears once over the PC -->
+        <g opacity="0">
+          <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                   keyTimes="0;0.30;0.33;0.55;0.58;1" values="0;0;1;1;0;0"/>
+          <circle cx="-14" cy="16" r="8" fill="#34D399" stroke="#0B1220" stroke-width="1.5"/>
+          <path d="M-14 12V20M-18 16H-10" stroke="#0B1220" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- press ring -->
+        <circle cx="0" cy="0" r="6" fill="none" stroke="#22D3EE" stroke-width="2" opacity="0">
+          <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                   keyTimes="0;0.14;0.16;0.21;0.56;0.57;0.63;1" values="0;0;0.9;0;0;0.9;0;0"/>
+          <animate attributeName="r" dur="7s" repeatCount="indefinite"
+                   keyTimes="0;0.14;0.21;0.56;0.63;1" values="6;6;18;6;18;18"/>
+        </circle>
+        <g>
+          <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                   keyTimes="0;0.87;0.92;0.95;1" values="1;1;0;0;1"/>
+          <g>
+            <!-- after the drop the pointer drifts aside so the progress ring stays visible -->
+            <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite"
+                              keyTimes="0;0.59;0.67;0.94;0.941;1" values="0 0;0 0;34 -22;34 -22;0 0;0 0"
+                              calcMode="spline" keySplines="0 0 1 1;0.45 0 0.25 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+            <use href="#cursor"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

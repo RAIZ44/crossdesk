@@ -1,0 +1,410 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Crossdesk: one keyboard and mouse for your Mac and Windows PC</title>
+  <desc id="desc">A Mac display on the left and a Windows PC monitor on the right share a glowing edge. A pointer glides from the Mac screen through the shared edge onto the PC screen and back. One keyboard and one mouse in front are connected to both computers.</desc>
+
+  <style>
+    .ptr       { animation: ptr 7s infinite; }
+    .edgePulse { animation: edgePulse 7s ease-in-out infinite; }
+    .flash     { animation: flash 7s ease-out infinite; }
+    .linkMac   { animation: linkMac 7s ease-in-out infinite; }
+    .linkPC    { animation: linkPC 7s ease-in-out infinite; }
+    .caretMac  { animation: caretMac 7s infinite; }
+    .caretPC   { animation: caretPC 7s infinite; }
+    .key       { fill: #2B3854; }
+    .k1, .k2, .k3, .k4, .k5 { animation: tap 7s infinite; }
+    .k2 { animation-delay: 0.18s; }
+    .k3 { animation-delay: 0.36s; }
+    .k4 { animation-delay: 0.54s; }
+    .k5 { animation-delay: 0.72s; }
+
+    @keyframes ptr {
+      0%, 8%   { transform: translate(440px, 316px); animation-timing-function: cubic-bezier(.45, 0, .85, .55); }
+      25%      { transform: translate(596px, 302px); animation-timing-function: linear; }
+      29%      { transform: translate(682px, 292px); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
+      42%, 56% { transform: translate(826px, 272px); animation-timing-function: cubic-bezier(.45, 0, .85, .55); }
+      73%      { transform: translate(682px, 292px); animation-timing-function: linear; }
+      77%      { transform: translate(596px, 302px); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
+      90%, 100% { transform: translate(440px, 316px); }
+    }
+    @keyframes edgePulse {
+      0%, 21%, 35%, 69%, 83%, 100% { opacity: .55; }
+      27%, 75% { opacity: 1; }
+    }
+    @keyframes flash {
+      0%, 24%, 33%, 72%, 81%, 100% { opacity: 0; }
+      27%, 75% { opacity: 1; }
+    }
+    @keyframes linkMac {
+      0%, 14%, 86%, 100% { opacity: 1; }
+      30%, 70% { opacity: .5; }
+    }
+    @keyframes linkPC {
+      0%, 16%, 84%, 100% { opacity: .5; }
+      32%, 68% { opacity: 1; }
+    }
+    @keyframes caretMac {
+      0%, 9%   { opacity: 1; }
+      10%, 88% { opacity: 0; }
+      89%, 100% { opacity: 1; }
+    }
+    @keyframes caretPC {
+      0%, 43%  { opacity: 0; }
+      44%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+    @keyframes tap {
+      0%, 1%, 4%, 45%, 48%, 92%, 95%, 100% { fill: #2B3854; }
+      2.5%, 46.5%, 93.5% { fill: #22D3EE; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ptr, .edgePulse, .flash, .linkMac, .linkPC, .caretMac, .caretPC, .key { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#131C31"/>
+    </linearGradient>
+    <linearGradient id="brandText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <!-- brand gradient across the shared edge: Mac side cyan, PC side violet -->
+    <linearGradient id="brandX" gradientUnits="userSpaceOnUse" x1="612" y1="0" x2="668" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="edgeV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#22D3EE"/>
+      <stop offset="0.5" stop-color="#7DD3FC"/>
+      <stop offset="0.8" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spillMac" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spillPC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wallMac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14233F"/>
+      <stop offset="1" stop-color="#0E1830"/>
+    </linearGradient>
+    <linearGradient id="wallPC" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10292F"/>
+      <stop offset="1" stop-color="#0E1A2C"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243049"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="standGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#243049"/>
+    </linearGradient>
+    <radialGradient id="fadeMask" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#94A3B8"/>
+    </pattern>
+    <mask id="dotMask">
+      <rect width="1280" height="640" fill="url(#fadeMask)"/>
+    </mask>
+    <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="blur40" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <filter id="ptrShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+    <clipPath id="macScreen">
+      <rect x="220" y="190" width="390" height="220" rx="6"/>
+    </clipPath>
+    <clipPath id="pcScreen">
+      <rect x="670" y="190" width="390" height="220" rx="6"/>
+    </clipPath>
+    <clipPath id="bothScreens">
+      <rect x="220" y="190" width="390" height="220" rx="6"/>
+      <rect x="670" y="190" width="390" height="220" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="0.5" y="0.5" width="1279" height="639" rx="24" fill="url(#bg)" stroke="#1F2A44"/>
+  <rect x="0.5" y="0.5" width="1279" height="639" rx="24" fill="url(#dots)" opacity=".10" mask="url(#dotMask)"/>
+
+  <!-- Ambient glows -->
+  <ellipse cx="415" cy="310" rx="230" ry="120" fill="#60A5FA" opacity=".10" filter="url(#blur40)"/>
+  <ellipse cx="865" cy="310" rx="230" ry="120" fill="#34D399" opacity=".08" filter="url(#blur40)"/>
+  <ellipse cx="640" cy="300" rx="70" ry="150" fill="url(#brandText)" opacity=".22" filter="url(#blur40)"/>
+
+  <!-- Wordmark and tagline -->
+  <text x="640" y="98" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5" fill="url(#brandText)">Crossdesk</text>
+  <text x="640" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#94A3B8">One keyboard and mouse for your Mac and Windows PC</text>
+
+  <!-- Devices (shifted down slightly to balance the wordmark) -->
+  <g transform="translate(0 8)">
+
+  <!-- ============================== Mac display ============================== -->
+  <g id="mac">
+    <!-- stand -->
+    <path d="M395 420 L435 420 L441 446 L389 446 Z" fill="url(#standGrad)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="355" y="445" width="120" height="7" rx="3.5" fill="#243049" stroke="#334155" stroke-width="2"/>
+    <!-- body -->
+    <rect x="210" y="180" width="410" height="240" rx="14" fill="url(#bezel)" stroke="#334155" stroke-width="2"/>
+    <rect x="220" y="190" width="390" height="220" rx="6" fill="url(#wallMac)"/>
+
+    <g clip-path="url(#macScreen)">
+      <!-- wallpaper wash -->
+      <ellipse cx="300" cy="380" rx="170" ry="90" fill="#60A5FA" opacity=".18" filter="url(#blur40)"/>
+      <ellipse cx="560" cy="230" rx="120" ry="70" fill="#A78BFA" opacity=".12" filter="url(#blur40)"/>
+      <!-- menu bar -->
+      <rect x="220" y="190" width="390" height="14" fill="#0B1220" opacity=".7"/>
+      <circle cx="232" cy="197" r="3" fill="#E5E7EB" opacity=".85"/>
+      <rect x="242" y="195" width="20" height="4" rx="2" fill="#E5E7EB" opacity=".8"/>
+      <rect x="268" y="195" width="14" height="4" rx="2" fill="#94A3B8" opacity=".7"/>
+      <rect x="288" y="195" width="16" height="4" rx="2" fill="#94A3B8" opacity=".7"/>
+      <rect x="310" y="195" width="12" height="4" rx="2" fill="#94A3B8" opacity=".7"/>
+      <rect x="540" y="195" width="10" height="4" rx="2" fill="#94A3B8" opacity=".7"/>
+      <rect x="556" y="195" width="10" height="4" rx="2" fill="#94A3B8" opacity=".7"/>
+      <rect x="572" y="195" width="28" height="4" rx="2" fill="#E5E7EB" opacity=".8"/>
+
+      <!-- window -->
+      <rect x="248" y="222" width="236" height="140" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+      <path d="M248 240 H484" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="260" cy="231" r="3.5" fill="#FF5F57"/>
+      <circle cx="272" cy="231" r="3.5" fill="#FEBC2E"/>
+      <circle cx="284" cy="231" r="3.5" fill="#28C840"/>
+      <rect x="342" y="229" width="48" height="4" rx="2" fill="#94A3B8" opacity=".6"/>
+      <!-- sidebar -->
+      <path d="M302 240 V361" stroke="#334155" stroke-width="1.5"/>
+      <rect x="258" y="252" width="34" height="4" rx="2" fill="#60A5FA" opacity=".9"/>
+      <rect x="258" y="264" width="28" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="258" y="276" width="32" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="258" y="288" width="24" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <!-- document -->
+      <rect x="316" y="254" width="96" height="7" rx="3.5" fill="#E5E7EB" opacity=".85"/>
+      <rect x="316" y="272" width="150" height="4" rx="2" fill="#94A3B8" opacity=".55"/>
+      <rect x="316" y="284" width="138" height="4" rx="2" fill="#94A3B8" opacity=".55"/>
+      <rect x="316" y="296" width="146" height="4" rx="2" fill="#94A3B8" opacity=".55"/>
+      <rect x="316" y="308" width="84" height="4" rx="2" fill="#94A3B8" opacity=".55"/>
+      <rect x="316" y="326" width="70" height="4" rx="2" fill="#60A5FA" opacity=".7"/>
+      <rect class="caretMac" x="390" y="322" width="2" height="12" rx="1" fill="#60A5FA"/>
+
+      <!-- small file window -->
+      <rect x="500" y="244" width="94" height="92" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="511" cy="253" r="2.5" fill="#FF5F57"/>
+      <circle cx="520" cy="253" r="2.5" fill="#FEBC2E"/>
+      <circle cx="529" cy="253" r="2.5" fill="#28C840"/>
+      <rect x="512" y="270" width="20" height="16" rx="3" fill="#60A5FA" opacity=".8"/>
+      <rect x="512" y="267" width="9" height="5" rx="1.5" fill="#60A5FA" opacity=".8"/>
+      <rect x="544" y="268" width="16" height="20" rx="3" fill="#E5E7EB" opacity=".75"/>
+      <rect x="572" y="268" width="16" height="20" rx="3" fill="#A78BFA" opacity=".75"/>
+      <rect x="512" y="294" width="20" height="3" rx="1.5" fill="#94A3B8" opacity=".5"/>
+      <rect x="543" y="294" width="18" height="3" rx="1.5" fill="#94A3B8" opacity=".5"/>
+      <rect x="571" y="294" width="18" height="3" rx="1.5" fill="#94A3B8" opacity=".5"/>
+      <rect x="512" y="306" width="20" height="16" rx="3" fill="#60A5FA" opacity=".5"/>
+      <rect x="512" y="303" width="9" height="5" rx="1.5" fill="#60A5FA" opacity=".5"/>
+      <rect x="544" y="304" width="16" height="20" rx="3" fill="#34D399" opacity=".6"/>
+
+      <!-- dock -->
+      <rect x="320" y="380" width="190" height="24" rx="8" fill="#0B1220" opacity=".55" stroke="#334155" stroke-width="1"/>
+      <rect x="330" y="385" width="14" height="14" rx="4" fill="#60A5FA"/>
+      <rect x="352" y="385" width="14" height="14" rx="4" fill="#22D3EE"/>
+      <rect x="374" y="385" width="14" height="14" rx="4" fill="#A78BFA"/>
+      <rect x="396" y="385" width="14" height="14" rx="4" fill="#E5E7EB" opacity=".85"/>
+      <rect x="418" y="385" width="14" height="14" rx="4" fill="#34D399"/>
+      <rect x="440" y="385" width="14" height="14" rx="4" fill="#F59E0B" opacity=".85"/>
+      <rect x="462" y="385" width="14" height="14" rx="4" fill="#94A3B8" opacity=".7"/>
+      <path d="M484 386 V398" stroke="#334155" stroke-width="1.5"/>
+      <rect x="492" y="385" width="12" height="14" rx="4" fill="#475569"/>
+
+      <!-- edge spill -->
+      <rect x="560" y="190" width="50" height="220" fill="url(#spillMac)" class="edgePulse"/>
+    </g>
+  </g>
+
+  <!-- ============================== Windows PC ============================== -->
+  <g id="pc">
+    <!-- stand -->
+    <rect x="853" y="420" width="24" height="26" fill="url(#standGrad)" stroke="#334155" stroke-width="2"/>
+    <rect x="800" y="445" width="130" height="7" rx="3.5" fill="#243049" stroke="#334155" stroke-width="2"/>
+    <!-- body -->
+    <rect x="660" y="180" width="410" height="240" rx="12" fill="url(#bezel)" stroke="#334155" stroke-width="2"/>
+    <rect x="670" y="190" width="390" height="220" rx="6" fill="url(#wallPC)"/>
+
+    <g clip-path="url(#pcScreen)">
+      <!-- wallpaper wash -->
+      <ellipse cx="980" cy="230" rx="150" ry="80" fill="#34D399" opacity=".16" filter="url(#blur40)"/>
+      <ellipse cx="720" cy="380" rx="130" ry="70" fill="#22D3EE" opacity=".10" filter="url(#blur40)"/>
+
+      <!-- desktop icons -->
+      <rect x="684" y="206" width="18" height="14" rx="3" fill="#34D399" opacity=".8"/>
+      <rect x="684" y="203" width="8" height="5" rx="1.5" fill="#34D399" opacity=".8"/>
+      <rect x="682" y="225" width="22" height="3" rx="1.5" fill="#94A3B8" opacity=".55"/>
+      <rect x="686" y="238" width="14" height="18" rx="3" fill="#E5E7EB" opacity=".7"/>
+      <rect x="682" y="261" width="22" height="3" rx="1.5" fill="#94A3B8" opacity=".55"/>
+      <rect x="685" y="274" width="16" height="18" rx="3" fill="#A78BFA" opacity=".7"/>
+      <rect x="682" y="297" width="22" height="3" rx="1.5" fill="#94A3B8" opacity=".55"/>
+
+      <!-- window -->
+      <rect x="724" y="214" width="298" height="150" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+      <path d="M724 236 H1022" stroke="#334155" stroke-width="1.5"/>
+      <rect x="736" y="222" width="8" height="8" rx="2" fill="#34D399"/>
+      <rect x="750" y="224" width="54" height="4" rx="2" fill="#94A3B8" opacity=".6"/>
+      <!-- minimise / maximise / close glyphs -->
+      <path d="M962 226 H972" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="982" y="221" width="9" height="9" rx="1.5" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M1002 221 L1011 230 M1011 221 L1002 230" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- toolbar -->
+      <rect x="736" y="246" width="34" height="6" rx="3" fill="#E5E7EB" opacity=".75"/>
+      <rect x="778" y="246" width="28" height="6" rx="3" fill="#94A3B8" opacity=".45"/>
+      <rect x="814" y="246" width="30" height="6" rx="3" fill="#94A3B8" opacity=".45"/>
+      <rect x="852" y="246" width="24" height="6" rx="3" fill="#94A3B8" opacity=".45"/>
+      <!-- content -->
+      <rect x="736" y="264" width="274" height="22" rx="5" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <rect x="746" y="273" width="62" height="4" rx="2" fill="#34D399" opacity=".8"/>
+      <rect class="caretPC" x="812" y="269" width="2" height="12" rx="1" fill="#34D399"/>
+      <rect x="736" y="298" width="84" height="52" rx="5" fill="#243049"/>
+      <rect x="744" y="306" width="30" height="4" rx="2" fill="#E5E7EB" opacity=".7"/>
+      <rect x="744" y="316" width="54" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="744" y="326" width="44" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="744" y="336" width="24" height="4" rx="2" fill="#34D399" opacity=".6"/>
+      <rect x="831" y="298" width="84" height="52" rx="5" fill="#243049"/>
+      <rect x="839" y="306" width="26" height="4" rx="2" fill="#E5E7EB" opacity=".7"/>
+      <rect x="839" y="316" width="58" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="839" y="326" width="40" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="839" y="336" width="20" height="4" rx="2" fill="#60A5FA" opacity=".6"/>
+      <rect x="926" y="298" width="84" height="52" rx="5" fill="#243049"/>
+      <rect x="934" y="306" width="34" height="4" rx="2" fill="#E5E7EB" opacity=".7"/>
+      <rect x="934" y="316" width="50" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="934" y="326" width="36" height="4" rx="2" fill="#94A3B8" opacity=".5"/>
+      <rect x="934" y="336" width="28" height="4" rx="2" fill="#A78BFA" opacity=".6"/>
+
+      <!-- taskbar -->
+      <rect x="670" y="388" width="390" height="22" fill="#0B1220" opacity=".8"/>
+      <path d="M670 388 H1060" stroke="#334155" stroke-width="1"/>
+      <rect x="814" y="393" width="12" height="12" rx="3" fill="#34D399"/>
+      <rect x="832" y="393" width="12" height="12" rx="3" fill="#94A3B8" opacity=".55"/>
+      <rect x="850" y="393" width="12" height="12" rx="3" fill="#60A5FA"/>
+      <rect x="868" y="393" width="12" height="12" rx="3" fill="#F59E0B" opacity=".85"/>
+      <rect x="886" y="393" width="12" height="12" rx="3" fill="#A78BFA"/>
+      <rect x="904" y="393" width="12" height="12" rx="3" fill="#22D3EE"/>
+      <rect x="1004" y="396" width="10" height="6" rx="2" fill="#94A3B8" opacity=".55"/>
+      <rect x="1020" y="394" width="30" height="4" rx="2" fill="#E5E7EB" opacity=".7"/>
+      <rect x="1024" y="401" width="22" height="3" rx="1.5" fill="#94A3B8" opacity=".55"/>
+
+      <!-- edge spill -->
+      <rect x="670" y="190" width="50" height="220" fill="url(#spillPC)" class="edgePulse"/>
+    </g>
+  </g>
+
+  <!-- ============================== shared edge ============================== -->
+  <g class="edgePulse">
+    <rect x="634" y="196" width="12" height="208" rx="6" fill="url(#edgeV)" filter="url(#blur6)"/>
+    <rect x="638.5" y="196" width="3" height="208" rx="1.5" fill="url(#edgeV)"/>
+  </g>
+  <!-- crossing flash -->
+  <g class="flash" opacity="0">
+    <ellipse cx="640" cy="299" rx="34" ry="14" fill="url(#brandX)" filter="url(#blur6)"/>
+    <ellipse cx="640" cy="299" rx="12" ry="4" fill="#E0F2FE"/>
+  </g>
+
+  <!-- ============================== pointer ============================== -->
+  <g clip-path="url(#bothScreens)">
+    <g class="ptr" transform="translate(440 316)">
+      <g filter="url(#ptrShadow)">
+        <path transform="scale(1.4)" d="M0 0 L0 19 L4.6 14.6 L7.8 21.8 L11 20.4 L7.9 13.4 L14 13.4 Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============================== labels ============================== -->
+  <circle cx="215" cy="440.5" r="4.5" fill="#60A5FA"/>
+  <text x="226" y="446.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#E5E7EB">Mac</text>
+  <text x="1054" y="446.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#E5E7EB">Windows PC</text>
+  <circle cx="1065" cy="440.5" r="4.5" fill="#34D399"/>
+
+  <!-- ============================== connections ============================== -->
+  <!-- keyboard and mouse merge at one hub, which links to both computers -->
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 6">
+    <path class="linkMac" d="M632 478 C 548 478, 415 482, 415 458" stroke="#60A5FA"/>
+    <path class="linkPC" d="M648 478 C 732 478, 865 482, 865 458" stroke="#34D399" opacity=".5"/>
+    <path d="M814 504 C 814 492, 770 494, 646 482" stroke="#7DD3FC" opacity=".5"/>
+    <path d="M640 486 V504" stroke="#7DD3FC" opacity=".5"/>
+  </g>
+  <circle class="linkMac" cx="415" cy="458" r="3" fill="#60A5FA"/>
+  <circle class="linkPC" cx="865" cy="458" r="3" fill="#34D399" opacity=".5"/>
+  <circle cx="640" cy="479" r="9" fill="url(#brandText)" opacity=".35" filter="url(#blur6)"/>
+  <circle cx="640" cy="479" r="4" fill="url(#brandText)"/>
+
+  <!-- ============================== keyboard + mouse ============================== -->
+  <g>
+    <rect x="450" y="508" width="320" height="60" rx="10" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <g>
+      <rect class="key" x="462.0" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="483.4" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="504.7" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="526.1" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="547.4" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="568.8" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="590.1" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="611.5" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="632.9" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="654.2" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="675.6" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="696.9" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="718.3" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="739.6" y="518.0" width="18.4" height="8" rx="2"/>
+      <rect class="key" x="462.0" y="529.3" width="25.7" height="8" rx="2"/>
+      <rect class="key" x="490.7" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="510.8" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="531.0" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key k1" x="551.1" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="571.2" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="591.4" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="611.5" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="631.6" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key k3" x="651.8" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="671.9" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="692.0" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="712.2" y="529.3" width="17.1" height="8" rx="2"/>
+      <rect class="key" x="732.3" y="529.3" width="25.7" height="8" rx="2"/>
+      <rect class="key" x="462.0" y="540.6" width="31.2" height="8" rx="2"/>
+      <rect class="key" x="496.2" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="516.5" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key k4" x="536.9" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="557.2" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="577.5" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="597.9" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key k2" x="618.2" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="638.5" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="658.9" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="679.2" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="699.5" y="540.6" width="17.3" height="8" rx="2"/>
+      <rect class="key" x="719.9" y="540.6" width="38.1" height="8" rx="2"/>
+      <rect class="key" x="462.0" y="551.9" width="20.4" height="8" rx="2"/>
+      <rect class="key" x="485.4" y="551.9" width="20.4" height="8" rx="2"/>
+      <rect class="key" x="508.8" y="551.9" width="20.4" height="8" rx="2"/>
+      <rect class="key" x="532.2" y="551.9" width="23.8" height="8" rx="2"/>
+      <rect class="key k5" x="559.0" y="551.9" width="102.0" height="8" rx="2"/>
+      <rect class="key" x="664.0" y="551.9" width="23.8" height="8" rx="2"/>
+      <rect class="key" x="690.8" y="551.9" width="20.4" height="8" rx="2"/>
+      <rect class="key" x="714.2" y="551.9" width="20.4" height="8" rx="2"/>
+      <rect class="key" x="737.6" y="551.9" width="20.4" height="8" rx="2"/>
+    </g>
+    <rect x="796" y="508" width="36" height="60" rx="18" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <path d="M814 509 V530" stroke="#334155" stroke-width="2"/>
+    <rect x="811.5" y="515" width="5" height="10" rx="2.5" fill="#22D3EE" opacity=".85"/>
+  </g>
+
+  </g>
+</svg>

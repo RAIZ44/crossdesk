@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>Automatic discovery</title>
+  <defs>
+    <linearGradient id="dis-tile" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#243049"/>
+    </linearGradient>
+    <radialGradient id="dis-glow" cx="32" cy="22.5" r="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="0.5" y="0.5" width="63" height="63" rx="16" fill="url(#dis-tile)" stroke="#334155"/>
+  <circle cx="32" cy="22.5" r="20" fill="url(#dis-glow)"/>
+
+  <!-- Mac (laptop), left -->
+  <rect x="12.25" y="30.5" width="14.5" height="11.5" rx="2.5" fill="#60A5FA" fill-opacity="0.14"
+        stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M11.25 46 H27.75" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- PC (monitor), right -->
+  <rect x="37.25" y="30.5" width="14.5" height="11.5" rx="2.5" fill="#34D399" fill-opacity="0.14"
+        stroke="#34D399" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M44.5 42 V46 M41 46 H48" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- beacons: each computer announces itself towards the other -->
+  <g stroke-width="2.5" stroke-linecap="round">
+    <path d="M19.89 22.52 A4.5 4.5 0 0 1 23.85 25.84" stroke="#60A5FA"/>
+    <path d="M20.24 18.53 A8.5 8.5 0 0 1 27.71 24.8" stroke="#60A5FA" stroke-opacity="0.65"/>
+    <path d="M40.15 25.84 A4.5 4.5 0 0 1 44.11 22.52" stroke="#34D399"/>
+    <path d="M36.29 24.8 A8.5 8.5 0 0 1 43.76 18.53" stroke="#34D399" stroke-opacity="0.65"/>
+  </g>
+</svg>
