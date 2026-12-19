@@ -11,6 +11,7 @@ import (
 	"io"
 	"net"
 	"regexp"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -375,7 +376,7 @@ func TestEvictedHandshakeResetsTCP(t *testing.T) {
 		t.Fatal(err)
 	}
 	var b [1]byte
-	if n, err := peer.Read(b[:]); n != 0 || !errors.Is(err, syscall.ECONNRESET) {
+	if n, err := peer.Read(b[:]); n != 0 || !isConnReset(err) {
 		t.Fatalf("evicted connection did not reset: %d %v", n, err)
 	}
 }
@@ -581,4 +582,14 @@ func TestWrongPassphraseRejectedByListenerFirst(t *testing.T) {
 	if err := <-errc; !errors.Is(err, errPassphrase) {
 		t.Fatalf("listener: %v", err)
 	}
+}
+
+// isConnReset reports a TCP reset. Windows reports it as WSAECONNRESET
+// (10054), which syscall.ECONNRESET does not match there.
+func isConnReset(err error) bool {
+	if errors.Is(err, syscall.ECONNRESET) {
+		return true
+	}
+	var errno syscall.Errno
+	return runtime.GOOS == "windows" && errors.As(err, &errno) && errno == 10054
 }
