@@ -129,6 +129,34 @@ Requirements:
 - Corners: `OnEdge` returns false within `cornerGuard` (default 8 units) of the
   ends of the edge segment so hot corners / menubar corners don't trigger.
 
+### Arrangement (`core/arrange.go`, `proto/layout.go`)
+- `proto.Layout{Side, Auto, Offset, Scale, Rev}` places the peer's bounding box
+  against mine. Lengths are in units of my primary display's height, with both
+  primary displays equally tall at `Scale` 1. `Inverse()` is the peer's view.
+- `crossing(p)` replaces `EdgeFrac` for every outgoing `Enter` and `Leave`. It
+  gives the position along the *peer's* edge, and says whether the peer's
+  screens touch mine at `p`. Where they don't, the edge is a wall. The receiver
+  is unchanged: it still passes `Frac` to `EntryPoint`.
+- Edges are matched end to end, as without an arrangement, when only a side was
+  chosen (`Auto`), when the peer's displays are unknown (older version), or
+  when too little would touch (`minContact`). Contact is measured on the screens'
+  real outer edges, not on the bounding boxes, and both machines reach the same
+  answer. Otherwise the pointer could cross one way and not get back.
+- Each side sends its layout in Hello. The newer one wins (`Layout.Newer`: `Rev`,
+  the edit time, then content), and the other side adopts the inverse and saves
+  it. Adopting sends nothing back, with one exception: an `Auto` layout with the
+  same side as an exact one keeps the exact one, which is returned as newer.
+- A layout's side takes precedence over the saved side. `--peer-side` pins the
+  side for one run (`Hello.Pinned`): both machines use that side and the pinning
+  machine's layout, and layouts with another side are ignored until then.
+
+`crossdesk --arrange` (`cmd/crossdesk/arrange.go`) is a separate process that
+serves one page on `127.0.0.1` with a random port and token. It shares two files
+in the config directory with the running app: `layout.json` (written by both,
+polled by the app every 500ms) and `screens.json` (both computers' displays,
+written by the app, touched every 5s to show it is running). The geometry in
+`arrange.html` must match `core/arrange.go` (`TestArrangePageGeometry` compares them).
+
 ### State machine (`core/core.go`)
 ```go
 type Config struct {
@@ -195,7 +223,8 @@ Ctrl+C → Cmd+C.)
 
 `ReleaseAll` received → release everything injected so far.
 
-Hello: on each new session send `Hello{Version, Name, OS, PeerSide, ScreenH}`.
+Hello: on each new session send `Hello{Version, Name, OS, PeerSide, ScreenH, Displays, Layout, Pinned}`,
+and again when the displays or the layout change. The last three are an optional trailing section that older versions ignore and omit.
 Until the peer's Hello arrives, never enter Controlling. If both sides
 configured PeerSide and they aren't opposites, log a loud warning and use mine.
 If neither configured it, log an error telling the user to pass `--peer-side`

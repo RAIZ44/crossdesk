@@ -60,7 +60,8 @@ func (c *Core) pollDragSource() {
 		}
 		c.lastPos, c.lastValid = p, true
 	}
-	if !OnEdge(c.displays, c.lastPos, c.side) {
+	frac, meets := c.crossing(c.lastPos)
+	if !meets || !OnEdge(c.displays, c.lastPos, c.side) {
 		c.probeActive = false
 		return
 	}
@@ -74,7 +75,7 @@ func (c *Core) pollDragSource() {
 	if !ok || len(paths) == 0 {
 		return
 	}
-	c.enterPeerWithDrag(c.lastPos, EdgeFrac(c.displays, c.lastPos, c.side), "file drag", true, 0, paths)
+	c.enterPeerWithDrag(c.lastPos, frac, "file drag", true, 0, paths)
 }
 
 // The manager's fixed API returns only an ID. Obtain the human-readable size

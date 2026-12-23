@@ -96,9 +96,35 @@ irm https://raw.githubusercontent.com/RAIZ44/crossdesk/main/install.ps1 | iex
 Allow the permissions below. Crossdesk runs in the background and starts at
 sign-in. Once both computers are ready, try moving the pointer across the edge.
 
-To update or change the layout, run the same commands again. Keep the existing
-key when asked. To install a specific release, set the `CROSSDESK_VERSION`
+To update, run the same commands again. Keep the existing key when asked. To install a specific release, set the `CROSSDESK_VERSION`
 environment variable to its tag (`vX.Y.Z`) in each terminal first.
+
+## Arrange your screens
+
+Do the two screens sit at different heights, or is one much bigger? Drag them
+into place on either computer:
+
+**Mac**
+
+```bash
+~/Applications/Crossdesk.app/Contents/MacOS/crossdesk --arrange
+```
+
+**Windows**
+
+```powershell
+& "$env:LOCALAPPDATA\Crossdesk\crossdesk.exe" --arrange
+```
+
+<p align="center">
+  <img src="docs/images/arrange.jpg" width="100%" alt="The arrange page: a Windows PC screen dragged above and to the right of a Mac with two screens, with the shared edge highlighted">
+</p>
+
+A page opens in your browser. Drag the other computer's screens to any side,
+line them up and set their size. The pointer crosses where the screens touch,
+at the height you see. Changes are saved as you make them, apply at once and
+reach the other computer by themselves. Both computers need a version with
+`--arrange`.
 
 ## Allow permissions on the Mac
 
@@ -144,6 +170,7 @@ apply to a manual run.
 | Option | Effect |
 |---|---|
 | `--pair` | Create or enter a shared pairing key interactively, save it and exit. |
+| `--arrange` | Drag the screens into place in your browser. |
 | `--save-side right` | Remember `left`, `right`, `top` or `bottom`. Use `none` to clear the saved position. |
 | `--peer-side left` | Override the saved position for this run. |
 | `--version` | Print the installed version and exit. |
@@ -245,7 +272,8 @@ See [the architecture guide](docs/ARCHITECTURE.md) for details.
 - Crossdesk derives a secret from the pairing key with PBKDF2 and combines
   it with a fresh X25519 exchange. AES-256-GCM protects session traffic.
 - Keep the generated key private. Anyone with the key and network access can control your computer.
-- The key is stored in `~/Library/Application Support/Crossdesk/key` on Mac (mode `0600`) or `%AppData%\Crossdesk\key` on Windows (protected by your account's file permissions). The `side` file sits beside it.
+- The key is stored in `~/Library/Application Support/Crossdesk/key` on Mac (mode `0600`) or `%AppData%\Crossdesk\key` on Windows (protected by your account's file permissions). The `side`, `layout.json` and `screens.json` files beside it hold the screen arrangement.
+- `--arrange` serves its page to this computer only (`127.0.0.1`), and only to the browser tab it opened. It stops when you click **Done** or a few minutes after you close the tab.
 
 ## Known limits
 

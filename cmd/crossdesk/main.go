@@ -64,6 +64,7 @@ func command() error {
 	var (
 		showVersion = flag.Bool("version", false, "print the Crossdesk version and exit")
 		pair        = flag.Bool("pair", false, "set up the pairing key interactively and exit")
+		arrange     = flag.Bool("arrange", false, "open a page where you drag the two computers' screens into place, then exit")
 		saveSide    = flag.String("save-side", "", "save the other screen's position (left|right|top|bottom, or none to clear) and exit")
 		passphrase  = flag.String("passphrase", "", "shared secret, same on both machines (or set CROSSDESK_PASSPHRASE)")
 		peerSide    = flag.String("peer-side", "", "where the OTHER computer's screen is relative to this one: left|right|top|bottom (only needed on one machine)")
@@ -89,7 +90,8 @@ Usage:
   crossdesk                       # on the PC (learns its side from the Mac)
 
 Run "crossdesk --pair" on each computer to set up the same key on both.
-Use "crossdesk --save-side right" to remember the other screen's position.
+Run "crossdesk --arrange" on either computer to drag the screens into place,
+or "crossdesk --save-side right" to choose just the side.
 Emergency: Ctrl+Alt+Shift+Esc returns control to the machine you're typing on
 (press it again to jump to the other one).
 
@@ -113,7 +115,19 @@ Flags:
 	given := make(map[string]bool)
 	flag.Visit(func(f *flag.Flag) { given[f.Name] = true })
 	if given["save-side"] {
-		return writeSideFile(*saveSide)
+		if err := writeSideFile(*saveSide); err != nil {
+			return err
+		}
+		if err := saveSideLayout(*saveSide); err != nil {
+			return err
+		}
+		if strings.EqualFold(*saveSide, "none") {
+			fmt.Println("From its next start, Crossdesk takes the position from the other computer.")
+		}
+		return nil
+	}
+	if *arrange {
+		return runArrange()
 	}
 	if *genKey {
 		fmt.Println(netlink.GenerateKey())
@@ -190,6 +204,14 @@ Flags:
 	}
 	cfg := core.DefaultConfig()
 	cfg.PeerSide = side
+	cfg.PinSide = given["peer-side"] && side != proto.SideNone
+	dir, err := configDir()
+	if err != nil {
+		return err
+	}
+	if cfg.Layout, err = loadLayout(dir); err != nil {
+		logf("WARNING: ignoring the saved screen arrangement: %v", err)
+	}
 	cfg.Speed = *speed
 	cfg.ScrollSpeed = *scrollSpeed
 	cfg.SwapCmdCtrl = !*noSwap
@@ -201,10 +223,10 @@ Flags:
 
 	// platform.Main keeps the process main thread for the OS UI loop that
 	// drag-and-drop needs on macOS, and runs run() alongside it.
-	return platform.Main(func() error { return run(network, cfg) })
+	return platform.Main(func() error { return run(network, cfg, dir) })
 }
 
-func run(network netlink.Config, cfg core.Config) error {
+func run(network netlink.Config, cfg core.Config, dir string) error {
 	logf := network.Logf
 	plat, err := platform.New()
 	if err != nil {
@@ -235,7 +257,10 @@ func run(network netlink.Config, cfg core.Config) error {
 	}
 	defer link.Close()
 
+	files := newScreenFiles(dir, plat.OS(), cfg.Name, logf)
+	cfg.OnLayout, cfg.OnScreens = files.saveLayout, files.saveScreens
 	c := core.New(plat, cfg)
+	defer files.start(c.SetLayout, cfg.Layout)()
 
 	logf("Crossdesk %s on %s (port %d). Waiting for the other computer… (Ctrl+C to quit)", cfg.Name, plat.OS(), network.Port)
 	if hint := platformHint(plat.OS()); hint != "" {
@@ -331,11 +356,19 @@ func pairComputers(in io.Reader, out io.Writer) error {
 // The key and side live in ~/Library/Application Support/Crossdesk on
 // macOS and %AppData%\Crossdesk on Windows.
 func configPath(name string) (string, error) {
+	dir, err := configDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(dir, name), nil
+}
+
+func configDir() (string, error) {
 	dir, err := os.UserConfigDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(dir, "Crossdesk", name), nil
+	return filepath.Join(dir, "Crossdesk"), nil
 }
 
 func peerPosition(side string, given bool) (proto.Side, error) {

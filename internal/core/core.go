@@ -16,6 +16,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -73,17 +74,28 @@ const (
 // the zero value of a bool field cannot express "default true", so a zero
 // Config has SwapCmdCtrl, ClipboardSync and Files disabled.
 type Config struct {
-	PeerSide      proto.Side // where the peer is relative to me; SideNone = learn from the peer's Hello
-	Speed         float64    // extra multiplier for incoming relative motion (<= 0 means 1)
-	ScrollSpeed   float64    // multiplier for incoming scroll (<= 0 means 1)
-	SwapCmdCtrl   bool       // swap Ctrl<->GUI at the receiver when exactly one side is darwin
-	ClipboardSync bool       // sync clipboard on switch
-	Files         bool       // include clipboard files/images and allow file drags
-	MaxTransfer   int64      // bytes per clipboard/drag (<= 0 means 2 GiB)
-	Name          string     // my name, sent in Hello
+	PeerSide proto.Side // where the peer is relative to me; SideNone = learn from the peer's Hello
+	// Layout is the saved screen arrangement; nil = only PeerSide is known.
+	// Its side takes precedence over PeerSide.
+	Layout *proto.Layout
+	// PinSide: PeerSide was forced for this run. Ignore arrangements that
+	// put the peer on another side.
+	PinSide       bool
+	Speed         float64 // extra multiplier for incoming relative motion (<= 0 means 1)
+	ScrollSpeed   float64 // multiplier for incoming scroll (<= 0 means 1)
+	SwapCmdCtrl   bool    // swap Ctrl<->GUI at the receiver when exactly one side is darwin
+	ClipboardSync bool    // sync clipboard on switch
+	Files         bool    // include clipboard files/images and allow file drags
+	MaxTransfer   int64   // bytes per clipboard/drag (<= 0 means 2 GiB)
+	Name          string  // my name, sent in Hello
 	// Logf receives log lines. It may block: the core calls it from a
 	// separate goroutine and drops lines rather than wait.
 	Logf func(string, ...any)
+	// OnLayout reports an arrangement adopted from the peer, to be saved.
+	// OnScreens reports the displays of both machines when they change.
+	// The core calls both from its own goroutine: they must not block.
+	OnLayout  func(proto.Layout)
+	OnScreens func(Screens)
 }
 
 // DefaultConfig returns a Config with Speed 1, ScrollSpeed 1, SwapCmdCtrl and
@@ -171,6 +183,7 @@ type Core struct {
 	running   atomic.Bool
 	stateA    atomic.Uint32
 	readyA    atomic.Bool
+	newLayout atomic.Pointer[proto.Layout] // from SetLayout, applied by poll
 
 	netCh   chan netMsg
 	runDone chan struct{}
@@ -185,18 +198,22 @@ type Core struct {
 	grabErr       string // last SetGrab error logged (log each distinct error once)
 	ungrabPending bool   // retry a failed ungrab independently of state transitions
 
-	sess      session
-	sessStop  chan struct{}
-	gen       uint64
-	sendErr   error
-	helloH    float64 // ScreenH sent in my last Hello on this session
-	peerHello bool
-	peerName  string
-	peerOS    string
-	peerH     float64
-	side      proto.Side
-	swap      bool
-	badHello  bool
+	sess          session
+	sessStop      chan struct{}
+	gen           uint64
+	sendErr       error
+	helloH        float64 // ScreenH sent in my last Hello on this session
+	peerHello     bool
+	peerName      string
+	peerOS        string
+	peerH         float64
+	peerScreens   []platform.Rect // empty when the peer's version doesn't send them
+	peerPin       proto.Side      // the side the peer forces for its run, as it sees it
+	peerPinLayout *proto.Layout   // the peer's arrangement while it forces a side
+	layout        *proto.Layout
+	side          proto.Side
+	swap          bool
+	badHello      bool
 
 	physKeys keySet
 	physBtns btnSet
@@ -248,12 +265,17 @@ func New(p platform.Platform, cfg Config) *Core {
 	if !validSide(cfg.PeerSide) {
 		cfg.PeerSide = proto.SideNone
 	}
+	cfg.PinSide = cfg.PinSide && validSide(cfg.PeerSide)
+	if cfg.Layout != nil && (!cfg.Layout.Valid() || (cfg.PinSide && cfg.Layout.Side != cfg.PeerSide)) {
+		cfg.Layout = nil
+	}
 	if cfg.MaxTransfer <= 0 {
 		cfg.MaxTransfer = 2 << 30
 	}
 	return &Core{
 		p:        p,
 		cfg:      cfg,
+		layout:   cfg.Layout,
 		now:      time.Now,
 		log:      newAsyncLog(cfg.Logf, logBuffer),
 		kick:     make(chan struct{}, 1),
@@ -306,7 +328,7 @@ func (c *Core) Run(ctx context.Context, sessions <-chan netlink.Session) error {
 		c.log.close(logFlushWait)
 		return fmt.Errorf("core: start capture: %w", err)
 	}
-	c.logf("core: running (%s, peer side %s)", c.myOS, c.cfg.PeerSide)
+	c.logf("core: running (%s, peer side %s)", c.myOS, c.mySide())
 	defer func() {
 		c.shutdown()
 		close(c.runDone)
@@ -361,6 +383,9 @@ func (c *Core) poll() {
 		c.releaseLocalUps()
 	}
 	c.pollDragTimeout()
+	if l := c.newLayout.Swap(nil); l != nil {
+		c.applyLayout(*l, false)
+	}
 	switch c.state {
 	case StateLocal:
 		c.maybeRefreshDisplays()
@@ -516,14 +541,21 @@ func (c *Core) refreshDisplays() {
 		return
 	}
 	c.dispWarned = false
+	changed := !slices.Equal(c.displays, valid)
 	c.displays = valid
 	// Keep the peer's motion scale right after a monitor change: tell it my
 	// new screen height (a repeated Hello) and rescale what I receive.
-	if h := c.myScreenH(); c.sess != nil && h != c.helloH {
-		c.logf("core: my primary display height is now %g; updating the peer", h)
+	if !changed {
+		return
+	}
+	if c.sess != nil {
+		if h := c.myScreenH(); h != c.helloH {
+			c.logf("core: my primary display height is now %g; updating the peer", h)
+		}
 		c.sendHello()
 		c.scale = c.moveScale()
 	}
+	c.reportScreens()
 }
 
 func (c *Core) maybeRefreshDisplays() {
@@ -563,7 +595,8 @@ func (c *Core) newSession(s session) {
 	c.peerHello, c.badHello = false, false
 	c.readyA.Store(false)
 	c.peerName, c.peerOS, c.peerH = s.PeerName(), "", 0
-	c.side = c.cfg.PeerSide
+	c.peerScreens, c.peerPin, c.peerPinLayout = nil, proto.SideNone, nil
+	c.side = c.mySide()
 	c.swap = false
 	c.enterLog = false
 	go c.readLoop(s, c.gen, c.sessStop, c.runDone)
@@ -578,8 +611,11 @@ func (c *Core) sendHello() {
 		Version:  proto.Version,
 		Name:     c.cfg.Name,
 		OS:       c.myOS,
-		PeerSide: c.cfg.PeerSide,
+		PeerSide: c.mySide(),
 		ScreenH:  c.helloH,
+		Displays: toProto(c.displays),
+		Layout:   c.layout,
+		Pinned:   c.cfg.PinSide,
 	})
 }
 
@@ -625,6 +661,7 @@ func (c *Core) endSession(reason string) {
 	c.peerHello = false
 	c.readyA.Store(false)
 	c.logf("core: session with %q down: %s", s.PeerName(), reason)
+	c.reportScreens()
 }
 
 func (c *Core) send(m proto.Message) {
@@ -705,11 +742,25 @@ func (c *Core) onHello(m proto.Message) {
 	c.peerHello = true
 	c.peerName, c.peerOS = m.Name, m.OS
 	c.peerH = m.ScreenH
-	mine := c.cfg.PeerSide
+	c.peerScreens = fromProto(m.Displays)
+	c.peerPin, c.peerPinLayout = proto.SideNone, nil
+	if m.Pinned {
+		c.peerPin = theirs
+		if m.Layout != nil {
+			l := m.Layout.Inverse()
+			c.peerPinLayout = &l
+		}
+	}
+	if m.Layout != nil {
+		c.applyLayout(m.Layout.Inverse(), true)
+	}
+	mine := c.mySide()
 	switch {
 	case mine != proto.SideNone:
 		c.side = mine
-		if first && theirs != proto.SideNone && theirs != mine.Opposite() {
+		// A current version is about to adopt my layout or forced side.
+		syncing := len(c.peerScreens) > 0 && !m.Pinned && (c.layout != nil || c.cfg.PinSide)
+		if first && !syncing && theirs != proto.SideNone && theirs != mine.Opposite() {
 			c.logf("core: WARNING inconsistent layout: I say the peer is to my %s, the peer says I am to its %s (expected %s); using mine", mine, theirs, mine.Opposite())
 		}
 	case theirs != proto.SideNone:
@@ -720,7 +771,7 @@ func (c *Core) onHello(m proto.Message) {
 	default:
 		c.side = proto.SideNone
 		if first || oldSide != proto.SideNone {
-			c.logf("core: ERROR neither machine knows where the other screen is; pass --peer-side (left|right|top|bottom) on at least one of them. Switching is disabled.")
+			c.logf("core: ERROR neither machine knows where the other screen is; run crossdesk --arrange on one of them, or pass --peer-side (left|right|top|bottom). Switching is disabled.")
 		}
 	}
 	c.swap = c.cfg.SwapCmdCtrl && ((c.myOS == "darwin") != (m.OS == "darwin"))
@@ -732,6 +783,7 @@ func (c *Core) onHello(m proto.Message) {
 	case oldH != m.ScreenH:
 		c.logf("core: peer screen height is now %g; motion scale %.3f", m.ScreenH, c.scale)
 	}
+	c.reportScreens()
 }
 
 // moveScale is the factor applied to incoming relative motion:
@@ -791,7 +843,8 @@ func (c *Core) localMove(ev platform.Event) {
 	c.maybeRefreshDisplays()
 	p := platform.Point{X: ev.X, Y: ev.Y}
 	side := c.side
-	on := validSide(side) && OnEdge(c.displays, p, side)
+	frac, meets := c.crossing(p)
+	on := validSide(side) && meets && OnEdge(c.displays, p, side)
 	if !c.armed {
 		// After returning, the cursor must have been seen off the peer edge
 		// (at any time since; the return warp usually puts it there) and the
@@ -815,7 +868,7 @@ func (c *Core) localMove(ev platform.Event) {
 			outwardSign(side)*(normalCoord(p, side)-normalCoord(c.lastPos, side)) > 0
 		if out > 0 || arrived {
 			c.lastValid = false
-			c.enterPeer(p, EdgeFrac(c.displays, p, side), "edge", true, 0)
+			c.enterPeer(p, frac, "edge", true, 0)
 			return
 		}
 	}
@@ -1255,8 +1308,8 @@ func (c *Core) onRemoteMove(dx, dy float64) {
 		return
 	}
 	cl := Clamp(c.displays, q)
-	if outwardDelta(c.side, dx, dy) > 0 && OnEdge(c.displays, cl, c.side) && c.mayLeave() {
-		c.leaveToPeer(EdgeFrac(c.displays, cl, c.side))
+	if frac, meets := c.crossing(cl); meets && outwardDelta(c.side, dx, dy) > 0 && OnEdge(c.displays, cl, c.side) && c.mayLeave() {
+		c.leaveToPeer(frac)
 		return
 	}
 	if cl != c.v {

@@ -80,7 +80,8 @@ const (
 	// Hello is the first message each side sends on a new session.
 	// Fields: Version, Name, OS, PeerSide (where the SENDER believes the
 	// receiver's screen is relative to the sender; SideNone = unknown),
-	// ScreenH (sender's primary display height in its native units).
+	// ScreenH (sender's primary display height in its native units), then
+	// optionally Displays and Layout (see layout.go). Repeated on change.
 	THello Type = iota + 1
 	// Enter: controller -> controlled. "The cursor now enters your screen."
 	// Frac in [0,1] = position along the entry edge (0 = top/left end).
@@ -132,6 +133,9 @@ type Message struct {
 	OS       string
 	PeerSide Side
 	ScreenH  float64
+	Displays []Rect  // Hello: the sender's displays; empty from older versions
+	Layout   *Layout // Hello: the sender's arrangement, from its point of view
+	Pinned   bool    // Hello: PeerSide was forced for this run and overrides any Layout
 
 	Frac   float64
 	DX, DY float64
@@ -160,6 +164,7 @@ func Marshal(m Message) []byte {
 		b = appendStr(b, m.OS)
 		b = append(b, byte(m.PeerSide))
 		b = binary.LittleEndian.AppendUint64(b, math.Float64bits(m.ScreenH))
+		b = appendScreens(b, m)
 	case TEnter, TLeave:
 		b = binary.LittleEndian.AppendUint64(b, math.Float64bits(m.Frac))
 	case TMouseMove, TScroll:
@@ -198,6 +203,7 @@ func Unmarshal(b []byte) (Message, error) {
 		m.OS = r.str()
 		m.PeerSide = Side(r.u8())
 		m.ScreenH = math.Float64frombits(r.u64())
+		r.screens(&m)
 	case TEnter, TLeave:
 		m.Frac = math.Float64frombits(r.u64())
 	case TMouseMove, TScroll:

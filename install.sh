@@ -39,11 +39,11 @@ uninstall() {
     stop_crossdesk
     rm -f "$agent" "$log"
     rm -rf "$app"
-    if [[ -e "$config/key" || -e "$config/side" ]]; then
+    if [[ -e "$config/key" || -e "$config/side" || -e "$config/layout.json" ]]; then
         read -r -p "Delete the pairing key and screen position too? [y/N] " answer </dev/tty
         case "$answer" in
             [Yy]|[Yy][Ee][Ss])
-                rm -f "$config/key" "$config/side"
+                rm -f "$config/key" "$config/side" "$config/layout.json" "$config/screens.json"
                 rmdir "$config" 2>/dev/null || true
                 ;;
         esac
@@ -150,6 +150,8 @@ main() {
     echo "2. In Input Monitoring, switch on Crossdesk."
     echo "Crossdesk waits and starts by itself within seconds once allowed."
     echo "Log: ~/Library/Logs/Crossdesk.log"
+    echo "To drag the two screens into place, run:"
+    echo "  ~/Applications/Crossdesk.app/Contents/MacOS/crossdesk --arrange"
 }
 
 main "$@"

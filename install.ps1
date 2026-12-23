@@ -149,4 +149,6 @@ while (Test-Path -LiteralPath $exe) {
         Get-Content -LiteralPath $log -Tail 12 -Encoding UTF8 -ErrorAction Continue
     }
     Write-Host 'Look for "session up" once both computers are set up.'
+    Write-Host 'To drag the two screens into place, run:'
+    Write-Host ('  & "' + $exe + '" --arrange')
 }
